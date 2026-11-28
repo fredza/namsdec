@@ -14101,3 +14101,132 @@ pourrait mal tourner. À trier, à refuser, à reprendre.
      réglage se défait en une ligne si recopier depuis une fiche se
      révèle compter davantage que tirer pour descendre. À reprendre si
      l'usage le dit.
+
+9.116 [FAIT] ONZE NOTIONS S'ÉCRIVAIENT UNE FOIS, ET PLUS RIEN NE LES
+      REDEMANDAIT
+
+     Retour du 28 novembre 2026 : « je trouve que la théorie et les
+     exercices ne sont pas assez complets pour un débutant ».
+
+     C'EST LE TROISIÈME RETOUR DE CETTE FAMILLE, et les deux premiers
+     ont été tenus par une mesure plutôt que par du texte ajouté :
+     A 9.110 a trouvé que le parcours commençait après le
+     commencement, A 9.115 que les théories énonçaient sans montrer un
+     nombre. Il fallait donc chercher ce qui MANQUE encore, et non
+     rallonger ce qui est là — le plafond de la fenêtre de théorie est
+     mesuré (2 015 caractères au palier, et
+     `aucune_theorie_ne_demande_de_defiler` refuse au-delà), si bien
+     qu'allonger les fiches existantes n'était même pas une option.
+
+     LE COMPTE, ET IL A DONNÉ DEUX TROUS.
+
+     Premier trou, la règle qui n'était tenue qu'au début. « Une notion
+     enseignée a une étape à écrire ET une étape de prévision » est la
+     consigne donnée le 20 novembre, et le palier Découverte faisait
+     écrire vingt-deux notions pour onze prévisions. Les onze autres —
+     `xchg`, `loop`, `or`, `test`, `jz`, `movsx`, `bswap`, `setcc`,
+     `rol`, `not`, `idiv` — s'écrivaient dans un trou, une fois, et
+     rien ne demandait plus jamais ce qu'elles font. Or ce sont
+     exactement les notions dont l'écriture n'apprend rien : taper
+     `rol al, 1` sous la dictée d'une consigne ne dit pas où va le bit
+     du haut.
+
+     Second trou, d'ordre. La division signée était au palier
+     Découverte et la multiplication au palier suivant. On divisait des
+     négatifs avant d'avoir multiplié une fois — et `imul` à deux
+     opérandes, la forme qu'on écrit tous les jours, n'apparaissait
+     qu'après `mul` et sa paire RDX:RAX.
+
+     CE QUI A ÉTÉ AJOUTÉ : treize étapes, 138 → 151. Douze de
+     prévision, une à trou, chacune posée JUSTE APRÈS l'étape qui
+     enseigne la notion, et chacune avec sa fiche de théorie — treize
+     textes bilingues de 1 300 à 1 800 caractères, exemple chiffré
+     compris. Le palier Découverte passe de 43 à 56 étapes.
+
+     Les sujets sont choisis sur ce qui se trompe, et non sur ce qui se
+     récite : `cmp` qui n'écrit nulle part (le débutant croit que le
+     registre comparé change) ; `loop` qui ne lit pas `ZF` même quand
+     une comparaison vient de le poser ; l'octet unique qu'une `setcc`
+     pose, les sept autres gardant ce qu'ils avaient ; `bswap eax`, où
+     deux règles se rencontrent — quatre octets retournés, et le haut
+     de `rax` effacé par l'écriture 32 bits ; `idiv` qui tronque vers
+     zéro et dont le reste prend le signe du dividende ; `neg` puis
+     `not`, qui ne ramènent pas à la valeur de départ mais à une unité
+     de moins ; le produit de deux puissances de deux qui ne tient pas,
+     et que seuls `CF` et `OF` signalent.
+
+     L'INVARIANT NOUVEAU A DÉPLACÉ UNE ÉTAPE, et c'est ce qui le rend
+     utile. `au_palier_decouverte_chaque_notion_a_son_etape_de_prevision`
+     relève la PREMIÈRE étape qui fait écrire chaque notion, puis exige
+     une étape de lecture de RANG SUPÉRIEUR qui montre cette notion.
+     Deux choix s'y lisent :
+
+     · le rang, parce qu'une prévision placée avant l'enseignement est
+       une devinette. Le contrôle a refusé « `cmp` n'écrit nulle part »
+       posé derrière « Comparer, et choisir » — la démonstration — alors
+       que `jg` est enseigné par « Signé ou non signé », deux étapes
+       plus loin. L'étape est passée derrière celle-ci ;
+
+     · la première fois seulement, parce qu'une notion revient : `xchg`
+       est demandé par « Échanger deux registres » puis par « Deux
+       instructions qui remuent les octets ». Exiger une prévision
+       après chaque reprise en demanderait une tous les trois
+       exercices.
+
+     RIEN N'EST AFFIRMÉ : les douze réponses sont passées à l'émulateur
+     par `la_réponse_d_un_exercice_de_lecture_est_celle_que_la_machine_donne`
+     (trente programmes assemblés et exécutés), et le budget de l'étape
+     à trou est celui que la solution livrée coûte vraiment — quatre
+     instructions, mesurées par
+     `chaque_exercice_a_quelque_chose_a_faire_et_une_solution_qui_marche`,
+     qui vérifie aussi que le programme de départ, lui, n'atteint pas
+     le but.
+
+     CE QUI N'A PAS ÉTÉ FAIT, et pourquoi. Les théories existantes les
+     plus courtes (1 274 à 1 540 caractères) n'ont pas été rallongées :
+     relues une par une, il leur manque non pas des phrases mais des
+     étapes voisines, et le plafond de la fenêtre interdit d'y ajouter
+     beaucoup. Les paliers Pratique, Structures et Maîtrise n'ont pas
+     reçu la même règle : leurs notions sont moins souvent des pièges
+     d'une ligne, et le contrôle ne la leur impose donc pas — à
+     reprendre si le retour suivant porte sur eux.
+
+9.117 [FAIT] UN EXPOSANT DANS UNE CONSIGNE ARRÊTAIT LA FENÊTRE DES
+      EXERCICES
+
+     Trouvé en rendant les scènes du banc pendant A 9.116, et non
+     signalé : la scène `exercices` panique au lieu d'écrire son image.
+
+     « ⁿ » — U+207F, un n en exposant — est dans la consigne de « Les
+     puissances de deux, et leur limite » depuis que le parcours est
+     sorti du binaire. Aucune des quatre polices livrées ne le porte, et
+     epaint ne remplace pas un glyphe manquant par un carré : il arrête
+     le programme, en expliquant longuement ce qu'il aurait fallu
+     installer.
+
+     CE QUE CELA DIT DU BANC. Une scène qui se demande explicitement
+     (`--ignored`) peut rester cassée des semaines sans que rien ne
+     rougisse. Les 907 contrôles de l'interface peignent beaucoup de
+     choses, mais aucun ne peignait CETTE consigne-là : la fenêtre des
+     exercices ne met en page que ce qu'elle montre, et « Les puissances
+     de deux » est la soixante-dixième étape.
+
+     LA CORRECTION EST D'UNE LIGNE, et ce n'est pas elle qui compte :
+     « deux puissance n », comme le reste du corpus l'écrit déjà.
+     Ce qui compte est l'invariant, parce que le texte d'un exercice est
+     le seul endroit du dépôt où l'on écrit librement de la prose en
+     deux langues — c'est donc là que le signe exotique entre, par
+     copier-coller ou par habitude typographique.
+
+     `aucun_texte_de_la_serie_ne_demande_un_signe_que_la_police_n_a_pas`
+     passe chaque titre, consigne, théorie, indice, question, programme
+     et solution des cent cinquante et une étapes dans les DEUX familles
+     — proportionnelle pour la prose, chasse fixe pour le code, et une
+     police peut porter un signe sans que l'autre le porte. Il nomme
+     l'étape, le champ, le caractère et son point de code. Éprouvé en
+     remettant le texte d'avant : il le retrouve.
+
+     RESTE OUVERT : la même vérification pour les fiches d'instructions
+     (`namsdec-doc`) et pour les textes de l'interface. Ni les unes ni
+     les autres ne sont écrites aussi librement — elles passent par des
+     relectures de code —, mais l'argument vaut moins que la mesure.

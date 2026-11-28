@@ -443,7 +443,7 @@ setting is kept.
 
 ### The exercises
 
-**Each of the one hundred and thirty-eight carries its own theory
+**Each of the one hundred and fifty-one carries its own theory
 card.** Not the brief, not the hint: the brief says what is asked, the
 hint says where to look when you are stuck, and the theory says the
 mechanism the exercise rests on — what a loop is when the processor has
@@ -462,9 +462,9 @@ that it fits within the reading bounds of its window.
 It is written **for a beginner**: one idea per paragraph, short
 sentences, an example with real numbers, and the trap at the end. The
 worked example was not there at first: of the hundred and thirty-eight
-theories, ninety-seven quoted no instruction with its operands and
-fifty-one carried no digit at all. The two hundred and seventy-six texts
-now each carry one — the starting values, what each instruction does to
+theories of the time, ninety-seven quoted no instruction with its
+operands and fifty-one carried no digit at all. The three hundred and
+two texts now each carry one — the starting values, what each instruction does to
 them, the number that comes out — taken from the step's own program and
 checked against the repository's assembler.
 
@@ -475,7 +475,7 @@ states were bad: unfolded it pushed the **goal** below the fold (four
 tests said so), folded for that reason it never opened. A window settles
 both, and finally gives a teaching text the room it asks for.
 
-Eighteen exercises ask you to **read** rather than to write: the program
+Thirty exercises ask you to **read** rather than to write: the program
 is given complete, a question is asked — "what is RAX at the halt?" —
 and you answer before running. The verdict does not hand you the right
 answer: you get it by running, that is, by doing what the exercise
@@ -485,7 +485,7 @@ the answer written in the pack is the one the machine gives**: a test
 assembles each of those programs, runs it and checks — an answer written
 by hand in a JSON file is a claim; put to the emulator it is a fact.
 
-One hundred and twelve of the hundred and thirty-eight carry a
+One hundred and thirteen of the hundred and fifty-one carry a
 **checkable goal** (`rax == 0xf`): the processor banner says "reached"
 or "not yet", instead of leaving you to verify by eye. What has been
 passed once stays passed: a badge in the list, a count at the head of
@@ -501,10 +501,10 @@ figure no solution attains would be worse than giving none. An installed
 pack can carry them too — the `goal` field of the JSON file, and
 `question` + `answer` for a reading exercise.
 
-A path of one hundred and thirty-eight exercises ships with the program,
+A path of one hundred and fifty-one exercises ships with the program,
 arranged in four levels of rising difficulty:
 
-- **Discovery** (43) — **the program first**: the four lines of the
+- **Discovery** (56) — **the program first**: the four lines of the
   frame (`global`, `section`, the label, `hlt`), three of which are not
   orders; RIP and stepping, because a jump is nothing but an address
   written there; `mov`, which copies instead of moving, and whose
@@ -514,15 +514,20 @@ arranged in four levels of rising difficulty:
   64, 32, 16 and 8 bits, the names inherited from the old eight (`rax`,
   `eax`, `ax`, `al`) and the suffixes of the numbered eight (`r8`,
   `r8d`, `r8w`, `r8b`), `ah` which is not the top, and the fact that
-  there is no four-bit slice. Then exchange, zeroing, `add` and `sub`.
-  Then **the jump before the loop**. Then loops, `loop`, bits,
+  there is no four-bit slice. Then exchange, zeroing, `add` and `sub`,
+  and **multiplication** — two-operand `imul`, the convenient form, and
+  the product that does not fit a register. Then **the jump before the
+  loop**. Then loops, `loop`, bits,
   comparisons, flags, sign. Then **two's complement, step by step**:
   built by hand with `not` and `inc`, the bounds of a byte and their
   asymmetry, the step that tips 127, and `movzx` against `movsx`. Then
   `inc` against `add`, `test`, `xchg`/`bswap`, bit masks, constants
   computed at assembly time, rotations, `setcc`, `not` and `neg`, signed
-  division, the cost of an immediate. **Ten** of these steps are
-  **prediction** exercises, each placed right after the theory it tests.
+  division, the cost of an immediate. **Twenty-two** of these steps are
+  **prediction** exercises, and every notion of the level has one,
+  placed right after the step that teaches it: write, then predict,
+  rather than write, then move on — what `cmp` writes nowhere, what
+  `loop` does not read, the single byte a `setcc` sets.
 - **Practice** (33) — shifts, bit counting, multiplication, division,
   memory, operand sizes, byte order, declared data, arrays, matrices,
   searching, address computation, minimum and maximum, parity,

@@ -313,9 +313,9 @@ mod tests {
     #[test]
     fn every_builtin_exercise_is_complete_and_stops() {
         let pack = builtin_pack();
-        // Un parcours, pas une poignée : cent trente-huit étapes, et
-        // chacune s'appuie sur les précédentes.
-        assert_eq!(pack.exercises.len(), 138);
+        // Un parcours, pas une poignée : cent cinquante et une étapes,
+        // et chacune s'appuie sur les précédentes.
+        assert_eq!(pack.exercises.len(), 151);
         for exercise in &pack.exercises {
             assert!(!exercise.id.is_empty());
             assert!(!exercise.title.fr.is_empty() && !exercise.title.en.is_empty());

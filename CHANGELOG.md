@@ -6,6 +6,43 @@ entrée par version, et ce qui change pour qui s'en sert.
 
 ## 1.0.3-beta.1 — 28 novembre 2026
 
+**Treize étapes de plus : chaque notion du palier Découverte a sa
+prévision**
+
+- **Le parcours passe de 138 à 151 étapes**, et le palier Découverte de
+  43 à 56. Douze sont des exercices de **prévision** — le programme est
+  donné complet, on dit ce qu'il va faire, puis on exécute —, la
+  treizième est une étape à trou.
+- **Chaque notion que le palier fait écrire a maintenant son étape de
+  prévision**, posée juste après celle qui l'enseigne. Onze n'en avaient
+  aucune : `xchg`, `loop`, `or`, `test`, `jz`, `movsx`, `bswap`,
+  `setcc`, `rol`, `not`, `idiv`. On les écrivait une fois, et plus rien
+  ne demandait ce qu'elles font.
+- Elles portent sur ce qui se trompe vraiment : ce que `cmp` n'écrit
+  pas, que `loop` ne lit pas `ZF`, l'octet unique qu'une `setcc` pose,
+  les deux règles qui se rencontrent dans `bswap eax`, le quotient que
+  `idiv` tronque vers zéro, `neg` puis `not` qui ne ramènent pas au
+  point de départ.
+- **La multiplication arrive au premier palier**, juste après
+  l'addition : la division signée y était déjà, et l'on divisait des
+  négatifs avant d'avoir multiplié une fois. `imul rax, rbx` se lit
+  comme `add`, et l'étape de prévision qui suit montre le produit qui ne
+  tient pas dans un registre.
+- **Treize fiches de théorie de plus**, dans les deux langues, chacune
+  avec son exemple chiffré — et aucune ne demande de défiler sur un
+  écran de 1280×800.
+- Les douze réponses sont **celles que l'émulateur donne**, et le budget
+  de la nouvelle étape à trou est celui que sa solution coûte : un
+  contrôle assemble et exécute. Un contrôle nouveau refuse désormais
+  qu'une notion du palier s'écrive sans qu'une étape de lecture, placée
+  plus loin, la fasse prévoir.
+
+- **La fenêtre des exercices ne s'arrête plus sur un signe absent des
+  polices.** Une consigne écrivait « 2ⁿ » avec un n en exposant ;
+  aucune des polices livrées ne le porte, et le rendu s'arrêtait net
+  plutôt que de peindre un carré. Un contrôle passe désormais tous les
+  textes de la série dans les deux familles de police.
+
 **Le thème de Noël bouge un peu**
 
 - **Une douzaine de flocons** descendent lentement sur l'atelier, en

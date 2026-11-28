@@ -6,7 +6,7 @@ retiré — reste dans `AMELIORATIONS.txt`, qui ne bouge pas de rôle : une
 seule source pour le raisonnement, une seule pour l'état. Les renvois
 `(A 4.14)` pointent vers l'entrée correspondante de ce fichier-là.
 
-Tenue à jour au fil des séances. Dernière mise à jour : **27 novembre
+Tenue à jour au fil des séances. Dernière mise à jour : **28 novembre
 2026**, version 1.0.3-beta.1.
 
 - `[x]` fait et vérifié — un contrôle le retient
@@ -4878,6 +4878,82 @@ le code binaire et le pseudo-code. Un seul module neuf les réunit.
       caractères, et `la_scene_de_la_theorie_porte_la_plus_longue`, qui
       a signalé que la plus longue n'était plus « Les quatre
       indicateurs » mais « Seize registres, quatre largeurs ».
+- [x] **Chaque notion du palier Découverte a son étape de prévision**
+      (28 novembre 2026) — retour de Fred : « je trouve que la théorie
+      et les exercices ne sont pas assez complets pour un débutant ».
+
+      LA MESURE, AVANT D'ÉCRIRE QUOI QUE CE SOIT. Le palier faisait
+      écrire **vingt-deux notions** et n'en faisait prévoir que onze.
+      Les onze autres s'écrivaient une fois, dans un trou, et plus rien
+      ne les redemandait jamais : `xchg`, `loop`, `or`, `test`, `jz`,
+      `movsx`, `bswap`, `setcc`, `rol`, `not`, `idiv`. La règle « une
+      notion enseignée a une étape à écrire ET une étape de prévision »
+      n'avait été tenue que pour les trois premières notions du palier.
+
+      Et un second trou, d'ordre : la **division signée** était au
+      premier palier quand la **multiplication** attendait le second.
+      On divisait des négatifs avant d'avoir multiplié une fois.
+
+      TREIZE ÉTAPES AJOUTÉES, le parcours passe de 138 à **151** —
+      douze de prévision, une à trou. Chacune est posée **juste après**
+      l'étape qui enseigne la notion, et porte sa propre fiche de
+      théorie : treize textes bilingues de plus, 1 300 à 1 800
+      caractères, chacun avec son exemple chiffré. Le palier Découverte
+      passe de 43 à 56 étapes, dont 22 de prévision.
+
+      Ce qu'elles font prévoir est ce qui se trompe vraiment, et non ce
+      qui se récite : ce que `cmp` n'écrit pas (rien, et surtout pas le
+      registre comparé) ; que `loop` ne lit pas `ZF`, même quand une
+      comparaison vient de le poser ; l'octet unique qu'une `setcc`
+      pose, les sept autres gardant ce qu'ils avaient ; les deux règles
+      qui se rencontrent dans `bswap eax` ; le quotient que `idiv`
+      tronque vers zéro et le reste qui prend le signe du dividende ;
+      `neg` puis `not`, qui ne ramènent pas au point de départ mais à
+      une unité de moins.
+
+      UN INVARIANT NOUVEAU, et c'est lui qui a déplacé une étape :
+      `au_palier_decouverte_chaque_notion_a_son_etape_de_prevision`
+      relève la **première** étape qui fait écrire chaque notion et
+      exige une étape de lecture de **rang supérieur** qui la montre.
+      Il a refusé « `cmp` n'écrit nulle part » placé devant « Signé ou
+      non signé » — prévoir ce que personne n'a montré est une
+      devinette —, et l'étape est passée derrière.
+
+      Les douze réponses et le budget de l'étape à trou sont **vérifiés
+      par l'émulateur**, et non affirmés :
+      `la_réponse_d_un_exercice_de_lecture_est_celle_que_la_machine_donne`
+      assemble et exécute les trente programmes de lecture,
+      `chaque_exercice_a_quelque_chose_a_faire_et_une_solution_qui_marche`
+      vérifie que le trou n'atteint pas le but et que la solution
+      l'atteint dans son budget (quatre instructions pour
+      « Multiplier, et ce qui dépasse »). Les treize théories nouvelles
+      passent les six contrôles du champ `theorie`, dont
+      `aucune_theorie_ne_demande_de_defiler_sur_un_ecran_de_travail` à
+      1280×800 : la plus longue des nouvelles fait 1 789 caractères, le
+      plafond éprouvé du palier étant 2 015.
+
+      Le manuel, les deux README et les deux pages du site annoncent le
+      nouveau compte ; les deux PDF sont régénérés.
+
+- [x] **Un signe qu'aucune police ne porte arrêtait la fenêtre des
+      exercices** (28 novembre 2026) — trouvé en rendant la scène du
+      banc, pendant la revue ci-dessus.
+
+      La consigne de « Les puissances de deux, et leur limite »
+      écrivait « multiplie par 2ⁿ », avec un n en exposant (U+207F).
+      Aucune des quatre polices livrées ne le porte, et epaint ne le
+      remplace pas par un carré : il **arrête le programme**. La scène
+      `exercices` du banc ne rendait plus rien depuis le jour où le
+      parcours est sorti du binaire, et personne ne le voyait parce
+      qu'elle se demande explicitement.
+
+      Le texte dit maintenant « deux puissance n », comme le reste du
+      corpus. Et le défaut ne reviendra pas :
+      `aucun_texte_de_la_serie_ne_demande_un_signe_que_la_police_n_a_pas`
+      passe chaque titre, consigne, théorie, indice, question et
+      programme des 151 étapes dans les deux familles de police, et
+      nomme le caractère et son point de code. Éprouvé en remettant le
+      texte d'avant : il le retrouve.
 
 ## 6. Tests et robustesse
 

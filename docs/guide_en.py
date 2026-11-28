@@ -402,6 +402,24 @@ def _exercices(total_exos, avec_but, paliers, total_atelier, atelier_paliers):
          "<b>The answer written in the pack is the one the machine gives.</b> A test "
          "assembles each of those programs, runs it and checks: an answer written by "
          "hand in a JSON file is a claim; put to the emulator it is a fact."),
+        ("p",
+         "<b>At the Discovery level, every notion has one.</b> A notion the level makes "
+         "you write also gets a step that makes you <b>predict</b> what it does, placed "
+         "right after the one that teaches it — write, then predict, rather than write, "
+         "then move on. Eleven notions had none, counted on 28 November 2026: "
+         "<font face='Courier'>xchg</font>, <font face='Courier'>loop</font>, "
+         "<font face='Courier'>or</font>, <font face='Courier'>test</font>, "
+         "<font face='Courier'>jz</font>, <font face='Courier'>movsx</font>, "
+         "<font face='Courier'>bswap</font>, <font face='Courier'>setcc</font>, "
+         "<font face='Courier'>rol</font>, <font face='Courier'>not</font> and "
+         "<font face='Courier'>idiv</font>. Twelve reading steps were added — what "
+         "<font face='Courier'>cmp</font> writes nowhere, what "
+         "<font face='Courier'>loop</font> does not read, the single byte a "
+         "<font face='Courier'>setcc</font> sets, the quotient "
+         "<font face='Courier'>idiv</font> truncates towards zero — and a test now "
+         "checks the rule across the whole level. Multiplication moved there too, right "
+         "after addition: signed division was being taught a level before the first "
+         "multiplication."),
 
         ("h2", "Adding your own pack"),
         ("p",

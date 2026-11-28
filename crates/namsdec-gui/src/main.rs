@@ -2269,7 +2269,7 @@ impl PreferencesTab {
 /// garde.
 const DEFAULT_SOURCE: &str = "\
 ; Bienvenue dans namsdec. Assemblez (Ctrl+Maj+B), puis avancez pas à pas.
-; Un parcours de cent trente-huit exercices vous attend : bouton « Exercices… ».
+; Un parcours de cent cinquante et un exercices vous attend : bouton « Exercices… ».
 
 global _start
 

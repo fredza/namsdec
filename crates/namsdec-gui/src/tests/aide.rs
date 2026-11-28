@@ -902,11 +902,11 @@ fn the_readme_tells_the_truth() {
 
     let exercices = builtin_pack().exercises.len();
     assert_eq!(
-        exercices, 138,
-        "le parcours livré compte cent trente-huit exercices"
+        exercices, 151,
+        "le parcours livré compte cent cinquante et un exercices"
     );
     assert!(
-        readme.contains("parcours de cent trente-huit exercices"),
+        readme.contains("parcours de cent cinquante et un exercices"),
         "le README doit annoncer le bon nombre d'exercices"
     );
     // Les crates listées dans le tableau existent toutes.

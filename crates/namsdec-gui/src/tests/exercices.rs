@@ -451,8 +451,11 @@ fn the_built_in_pack_is_a_course_in_order() {
             "prevoir_largeur",
             "prevoir_ah",
             "echange",
+            "prevoir_echange",
             "zero",
             "addition",
+            "multiplication",
+            "prevoir_multiplication",
             // Sauter, puis l'indicateur qu'un saut lit : « Une boucle
             // qui compte » demandait l'étiquette, le saut, ZF et la
             // boucle d'un seul trou.
@@ -461,11 +464,13 @@ fn the_built_in_pack_is_a_course_in_order() {
             "drapeau_zero",
             "boucle",
             "compteur",
+            "prevoir_loop",
             "bits",
             "prevoir_quartet",
             "comparer",
             "drapeaux",
             "signe",
+            "prevoir_comparaison",
             "negatif",
             // Le complément à deux, pas à pas : à la main, puis ses
             // bornes, puis ce qui arrive au bord, puis l'élargissement.
@@ -473,16 +478,27 @@ fn the_built_in_pack_is_a_course_in_order() {
             "intervalle",
             "prevoir_complement",
             "signe_etendu",
+            "prevoir_extension",
             "prevoir_soustraction",
             "incrementer",
+            // Chaque notion du palier a sa prévision, juste après
+            // l'étape qui l'enseigne : écrire puis prévoir, et non
+            // écrire puis passer.
             "test_and",
+            "prevoir_test",
             "xchg_bswap",
+            "prevoir_bswap",
             "masques",
+            "prevoir_masque",
             "constantes",
             "rotations",
+            "prevoir_rotation",
             "setcc",
+            "prevoir_setcc",
             "not_neg",
+            "prevoir_neg",
             "division_signee",
+            "prevoir_division",
             "immediats",
             "prevoir_tous_les_bits",
             "decalages",
@@ -712,7 +728,10 @@ fn the_course_is_discoverable_before_it_is_loaded() {
         output.textures_delta.clear();
     }
     // Le texte d'accueil est à l'écran, avec sa mention du parcours.
-    assert!(painted.contains("cent trente-huit exercices"), "{painted}");
+    assert!(
+        painted.contains("cent cinquante et un exercices"),
+        "{painted}"
+    );
 }
 
 /// Le programme d'accueil annonce le bon nombre d'exercices.
@@ -871,8 +890,8 @@ fn the_course_remembers_where_one_stopped() {
         "l'étape en cours se voit sans avoir à la chercher : {painted}"
     );
     // Le rang dans le parcours, aussi : le tableau est la
-    // cinquante-deuxième des cent trente-huit étapes.
-    assert!(painted.contains("52/138"), "{painted}");
+    // soixante-cinquième des cent cinquante et une étapes.
+    assert!(painted.contains("65/151"), "{painted}");
 }
 
 /// Un parcours se suit : l'étape suivante est à un clic, sans avoir à
@@ -924,7 +943,7 @@ fn the_course_offers_the_next_step() {
     }
     assert!(painted.contains("Étape suivante"), "{painted}");
     assert!(
-        painted.contains("10/138"),
+        painted.contains("10/151"),
         "le rang de l'étape en cours : {painted}"
     );
 }
@@ -1138,7 +1157,7 @@ fn a_solved_exercise_stays_solved() {
     app.show_exercises = true;
     let painted = paint(&mut app);
     assert!(
-        painted.contains(&format!("1/138 {}", strings(app.lang).exercises_done_count)),
+        painted.contains(&format!("1/151 {}", strings(app.lang).exercises_done_count)),
         "{painted}"
     );
 }
@@ -4508,6 +4527,183 @@ fn au_palier_decouverte_le_nom_a_taper_est_sur_la_page() {
     assert!(
         éprouvées >= 18,
         "seulement {éprouvées} étapes à trou au palier Découverte"
+    );
+}
+
+/// AU PALIER DÉCOUVERTE, CHAQUE NOTION ENSEIGNÉE A SON ÉTAPE DE
+/// PRÉVISION.
+///
+/// **La règle, et pourquoi elle est double.** Une notion qu'on fait
+/// écrire a une étape où on l'écrit, et une étape où l'on doit dire ce
+/// qu'elle VA faire avant d'exécuter. Les deux gestes ne sont pas le
+/// même : écrire `rol al, 1` en recopiant une consigne n'apprend rien
+/// sur ce que devient le bit du haut, et c'est pourtant la seule
+/// question qui compte devant un binaire qu'on n'a pas écrit.
+///
+/// **Ce que la mesure a trouvé, le 28 novembre 2026.** Le palier faisait
+/// écrire vingt-deux notions et n'en faisait prévoir que onze. Les onze
+/// autres s'écrivaient une fois, et plus rien ne les redemandait :
+/// `xchg`, `loop`, `or`, `test`, `jz`, `movsx`, `bswap`, `setcc`, `rol`,
+/// `not`, `idiv`. Douze étapes de lecture ont été ajoutées — une par
+/// notion, et une pour la multiplication arrivée au palier.
+///
+/// **La prévision vient APRÈS**, et c'est ce que vérifie le rang. Une
+/// étape de lecture placée avant celle qui enseigne la notion ferait
+/// prévoir ce que personne n'a encore montré : c'est une devinette, pas
+/// une prévision. C'est ce contrôle qui a déplacé « `cmp` n'écrit nulle
+/// part » de devant « Signé ou non signé » à derrière.
+///
+/// **La première fois seulement.** Une notion revient dans des étapes
+/// plus tardives — `xchg` est demandé par « Échanger deux registres »
+/// puis par « Deux instructions qui remuent les octets » —, et exiger
+/// une prévision après chaque reprise reviendrait à en demander une
+/// tous les trois exercices. C'est l'étape qui ENSEIGNE la notion,
+/// c'est-à-dire la première qui la fait écrire, qui doit être suivie.
+#[test]
+fn au_palier_decouverte_chaque_notion_a_son_etape_de_prevision() {
+    let pack = builtin_pack();
+
+    // CE QU'UNE ÉTAPE DE LECTURE FAIT PRÉVOIR : les mnémoniques du
+    // programme complet qu'elle donne à lire, avec son rang.
+    let mut prévues: std::collections::BTreeMap<String, Vec<usize>> = Default::default();
+    for (rang, exercice) in pack.exercises.iter().enumerate() {
+        if exercice.question.is_none() {
+            continue;
+        }
+        for mot in crate::exercises::mnemoniques_du_programme(&exercice.starter_code) {
+            prévues.entry(mot).or_default().push(rang);
+        }
+    }
+
+    // CE QUE LE PALIER FAIT ÉCRIRE : dans la solution, absent du sujet.
+    // La première étape qui le demande est celle qui l'enseigne.
+    let mut enseignée: std::collections::BTreeMap<String, (usize, String)> = Default::default();
+    for (rang, exercice) in pack.exercises.iter().enumerate() {
+        let Some(solution) = exercice.solution.as_deref() else {
+            continue;
+        };
+        let sujet = crate::exercises::mnemoniques_du_programme(&exercice.starter_code);
+        for mot in crate::exercises::mnemoniques_du_programme(solution) {
+            if sujet.contains(&mot) {
+                continue;
+            }
+            enseignée
+                .entry(mot)
+                .or_insert_with(|| (rang, exercice.id.clone()));
+        }
+    }
+
+    let mut sans: Vec<String> = Vec::new();
+    let mut tenues = 0;
+    for (mot, (rang, id)) in &enseignée {
+        if pack.exercises[*rang].level != namsdec_exercises::Level::Discovery {
+            continue;
+        }
+        let après = prévues
+            .get(mot)
+            .is_some_and(|rangs| rangs.iter().any(|r| r > rang));
+        if après {
+            tenues += 1;
+        } else {
+            sans.push(format!("« {mot} », enseignée par {id}"));
+        }
+    }
+
+    assert!(
+        sans.is_empty(),
+        "{} notion(s) du palier Découverte s'écrivent sans qu'aucune étape \
+         de lecture ne les fasse jamais prévoir :\n  {}",
+        sans.len(),
+        sans.join("\n  ")
+    );
+    // Et le relevé regarde bien quelque chose : un palier dont toutes
+    // les étapes deviendraient des démonstrations passerait au vert
+    // sans rien vérifier.
+    assert!(
+        tenues >= 20,
+        "seulement {tenues} notions relevées au palier Découverte"
+    );
+}
+
+/// AUCUN TEXTE DE LA SÉRIE NE DEMANDE UN SIGNE QUE LA POLICE N'A PAS.
+///
+/// **Ce que ce contrôle a trouvé le jour où il a été écrit.** La
+/// consigne de « Les puissances de deux, et leur limite » écrivait
+/// « multiplie par 2ⁿ », avec un n en exposant — U+207F. Aucune des
+/// quatre polices livrées ne porte ce signe, et epaint ne le remplace
+/// pas par un carré : il **arrête le programme**. La scène du banc qui
+/// rend la fenêtre des exercices ne rendait donc plus rien, et
+/// personne ne le voyait parce qu'elle se demande explicitement.
+///
+/// **Pourquoi un contrôle plutôt qu'une correction.** Une série se
+/// corrige en une ligne ; ce qui ne se corrige pas, c'est l'habitude
+/// d'écrire un exposant, une flèche ou un tiret cadratin pris ailleurs.
+/// Le texte d'un exercice est le seul endroit du dépôt où quelqu'un
+/// écrit librement de la prose en deux langues, et c'est donc là que le
+/// signe exotique entre.
+///
+/// **Les deux familles**, parce que les deux servent : la prose d'un
+/// énoncé est peinte en proportionnel, le programme en chasse fixe, et
+/// une police peut porter un signe et pas l'autre.
+#[test]
+fn aucun_texte_de_la_serie_ne_demande_un_signe_que_la_police_n_a_pas() {
+    let pack = builtin_pack();
+    let ctx = egui::Context::default();
+    // Les polices n'existent qu'après une première image : c'est elle
+    // qui les charge.
+    let mut image = ctx.run_ui(egui::RawInput::default(), |_| {});
+    image.textures_delta.clear();
+    let mut manquants: Vec<String> = Vec::new();
+    ctx.fonts_mut(|polices| {
+        for exercice in &pack.exercises {
+            let mut textes: Vec<(&str, &str)> = vec![
+                ("titre", exercice.title.fr.as_str()),
+                ("titre", exercice.title.en.as_str()),
+                ("consigne", exercice.description.fr.as_str()),
+                ("consigne", exercice.description.en.as_str()),
+                ("programme", exercice.starter_code.as_str()),
+            ];
+            if let Some(solution) = &exercice.solution {
+                textes.push(("solution", solution.as_str()));
+            }
+            if let Some(théorie) = &exercice.theorie {
+                textes.push(("théorie", théorie.fr.as_str()));
+                textes.push(("théorie", théorie.en.as_str()));
+            }
+            if let Some(indice) = &exercice.hint {
+                textes.push(("indice", indice.fr.as_str()));
+                textes.push(("indice", indice.en.as_str()));
+            }
+            if let Some(question) = &exercice.question {
+                textes.push(("question", question.texte.fr.as_str()));
+                textes.push(("question", question.texte.en.as_str()));
+            }
+            for (quoi, texte) in textes {
+                for c in texte.chars() {
+                    if c == '\n' || c == '\t' {
+                        continue;
+                    }
+                    for famille in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+                        if !polices.has_glyph(&egui::FontId::new(14.0, famille.clone()), c) {
+                            let faute = format!(
+                                "{} ({quoi}) : « {c} » (U+{:04X}) manque en {famille:?}",
+                                exercice.id, c as u32
+                            );
+                            if !manquants.contains(&faute) {
+                                manquants.push(faute);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    });
+    assert!(
+        manquants.is_empty(),
+        "{} signe(s) qu'aucune police livrée ne sait peindre — epaint arrête \
+         le programme devant eux :\n  {}",
+        manquants.len(),
+        manquants.join("\n  ")
     );
 }
 

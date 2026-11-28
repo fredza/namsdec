@@ -2164,7 +2164,8 @@ def contenu(v, total_exos, avec_but, paliers, nb_fiches, nb_tests, nb_fonctions,
          "186&nbsp;pixels de place inutilisée. Défiler pour lire une explication est "
          "exactement ce qu'on ne doit pas demander à quelqu'un qui débute&nbsp;: il ne "
          "sait pas encore qu'il manque un paragraphe sous le bord. <b>Aucune des cent "
-         "trente-huit théories ne demande plus de défiler</b> sur un écran de travail, "
+         "cinquante et une théories ne demande plus de défiler</b> sur un écran de "
+         "travail, "
          "et un contrôle le vérifie à chaque fois — le jour où une théorie nouvelle "
          "sera trop longue pour tenir d'un coup, c'est elle qu'il faudra raccourcir."),
         ("p",
@@ -2181,7 +2182,7 @@ def contenu(v, total_exos, avec_but, paliers, nb_fiches, nb_tests, nb_fonctions,
          "octet laisse le haut du registre tel qu'il était&nbsp;» — qu'un débutant ne "
          "peut pas <b>refaire</b>."),
         ("p",
-         "Les deux cent soixante-seize textes — cent trente-huit étapes dans deux "
+         "Les trois cent deux textes — cent cinquante et une étapes dans deux "
          "langues — portent désormais chacun un <b>passage chiffré</b>&nbsp;: les "
          "valeurs de départ, ce que chaque instruction en fait, et le nombre qui sort, "
          "pris sur le programme de l'étape elle-même. «&nbsp;AL vaut "
@@ -2345,8 +2346,46 @@ def contenu(v, total_exos, avec_but, paliers, nb_fiches, nb_tests, nb_fonctions,
          "recopie la consigne et l'on passe à la suite. Elles s'apprennent en "
          "<b>répondant</b>&nbsp;: la question est posée, le champ attend, et le verdict "
          "ne donne pas la réponse. C'est pourquoi chacune des trois notions est suivie "
-         "d'une étape de prévision, et pourquoi le palier compte désormais dix étapes "
-         "de lecture au lieu de trois."),
+         "d'une étape de prévision, et pourquoi le palier est passé de trois étapes "
+         "de lecture à dix, puis à vingt-deux."),
+        ("p",
+         "<b>Et chaque notion du palier en a une, maintenant.</b> La règle n'avait été "
+         "tenue que pour les trois premières. Le compte du 28 novembre 2026 a dit le "
+         "reste&nbsp;: sur les vingt-deux notions que le palier fait écrire, "
+         "<b>onze n'avaient aucune étape de prévision</b> — "
+         "<font face='Courier'>xchg</font>, <font face='Courier'>loop</font>, "
+         "<font face='Courier'>or</font>, <font face='Courier'>test</font>, "
+         "<font face='Courier'>jz</font>, <font face='Courier'>movsx</font>, "
+         "<font face='Courier'>bswap</font>, <font face='Courier'>setcc</font>, "
+         "<font face='Courier'>rol</font>, <font face='Courier'>not</font> et "
+         "<font face='Courier'>idiv</font>. On les écrivait une fois, on passait, et "
+         "rien ne demandait jamais ce qu'elles font. Douze étapes de prévision ont été "
+         "ajoutées, chacune <b>juste après</b> l'étape qui enseigne la notion, et un "
+         "contrôle le vérifie désormais pour tout le palier&nbsp;: écrire PUIS prévoir, "
+         "et non écrire puis passer."),
+        ("p",
+         "Elles portent sur ce qui se trompe vraiment, et non sur ce qui se récite. Ce "
+         "que <font face='Courier'>cmp</font> n'écrit pas — rien, et surtout pas dans le "
+         "registre comparé. Ce que <font face='Courier'>loop</font> ne lit pas — "
+         "<font face='Courier'>ZF</font>, même quand une comparaison vient de le poser. "
+         "L'octet unique qu'une <font face='Courier'>setcc</font> pose, les sept autres "
+         "gardant ce qu'ils avaient. Les deux règles qui se rencontrent dans "
+         "<font face='Courier'>bswap eax</font>&nbsp;: quatre octets retournés, et le "
+         "haut de <font face='Courier'>rax</font> effacé par l'écriture. Le quotient que "
+         "<font face='Courier'>idiv</font> tronque vers zéro, et le reste qui prend le "
+         "signe du dividende. <font face='Courier'>not</font> et "
+         "<font face='Courier'>neg</font> enchaînés, qui ne ramènent pas au point de "
+         "départ mais à une unité de moins."),
+        ("p",
+         "<b>Et la multiplication est arrivée au premier palier.</b> Elle était au "
+         "second, après la division signée du premier&nbsp;: on divisait des négatifs "
+         "avant d'avoir multiplié une fois. «&nbsp;Multiplier, et ce qui "
+         "dépasse&nbsp;» suit désormais l'addition, avec la forme commode — "
+         "<font face='Courier'>imul rax, rbx</font>, qui se lit comme "
+         "<font face='Courier'>add</font> —, et son étape de prévision montre le produit "
+         "qui ne tient pas&nbsp;: deux puissance trente-deux au carré laisse zéro dans "
+         "le registre, et seuls <font face='Courier'>CF</font> et "
+         "<font face='Courier'>OF</font> le disent."),
         ("note",
          "<b>Elle s'ouvre dans sa propre fenêtre, et c'est une mesure qui l'a décidé.</b> "
          "Elle a d'abord été un repli dans la bande de l'exercice, et les deux états "
@@ -2363,7 +2402,7 @@ def contenu(v, total_exos, avec_but, paliers, nb_fiches, nb_tests, nb_fonctions,
          "<b>Un indice</b> dit où chercher sans dire quoi écrire — et il ne se montre "
          "que si on le demande."),
         ("p",
-         "Pour quatre-vingt-huit étapes, namsdec le <b>calcule</b>&nbsp;: il compare la "
+         "Pour quatre-vingt-quatre étapes, namsdec le <b>calcule</b>&nbsp;: il compare la "
          "solution à ce que vous avez tapé et nomme les instructions qui manquent "
          "encore. <b>Elles sont cliquables</b> — chacune ouvre sa fiche, ce qui est le "
          "chemin le plus court entre une étape du parcours et les fiches du manuel. "
