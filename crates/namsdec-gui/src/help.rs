@@ -1629,18 +1629,64 @@ impl NamsdecApp {
     }
 }
 
+/// UNE PAGE DE THÉORIE, PEINTE.
+///
+/// Sortie de la fenêtre pour une raison précise : la hauteur d'une page
+/// se mesure en la DESSINANT, et une mesure qui passerait par un autre
+/// code que la peinture mesurerait autre chose. Les deux appels partent
+/// donc d'ici.
+///
+/// Rend le mot cliqué, quand on a cliqué sur un mot qui a une fiche.
+fn peindre_une_page_de_theorie(
+    ui: &mut egui::Ui,
+    theme: &'static Theme,
+    lang: Lang,
+    page: &str,
+    pied: &str,
+) -> Option<String> {
+    let mut fiche_demandée = None;
+    // UN PARAGRAPHE PAR IDÉE, et de l'air entre eux. Le texte les
+    // sépare par une ligne vide, comme partout ailleurs ; les coller en
+    // ferait un mur que personne ne lit jusqu'au bout.
+    for (rang, paragraphe) in page.split("\n\n").enumerate() {
+        let paragraphe = paragraphe.trim();
+        if paragraphe.is_empty() {
+            continue;
+        }
+        if rang > 0 {
+            ui.add_space(10.0);
+        }
+        if let Some(mot) = prose_avec_fiches_et_notions(ui, theme, lang, paragraphe, true) {
+            fiche_demandée = Some(mot);
+        }
+    }
+    ui.add_space(6.0);
+    ui.colored_label(theme.dim, pied);
+    fiche_demandée
+}
+
 /// La fiche de théorie d'un exercice : sa fenêtre, et son contenu.
 impl NamsdecApp {
-    /// La théorie de l'exercice en cours, dans la langue de
-    /// l'interface — rien quand il n'y en a pas, ou qu'aucun exercice
-    /// n'est chargé.
-    pub(crate) fn theorie_de_l_exercice(&self) -> Option<String> {
+    /// LES PAGES de la théorie de l'exercice en cours, dans la langue
+    /// de l'interface — rien quand il n'y en a pas, ou qu'aucun
+    /// exercice n'est chargé.
+    ///
+    /// Une théorie d'une seule page rend une liste d'un élément : la
+    /// fenêtre n'a alors rien à montrer de plus, et c'est elle qui le
+    /// décide plutôt que deux chemins séparés ici.
+    pub(crate) fn theorie_de_l_exercice(&self) -> Option<Vec<String>> {
         self.current_exercise
             .as_deref()
             .and_then(|id| namsdec_exercises::find(&self.exercise_packs, id))
             .and_then(|ex| ex.theorie.as_ref())
-            .map(|t| t.get(self.lang.code()).to_owned())
-            .filter(|t| !t.trim().is_empty())
+            .map(|t| {
+                t.pages(self.lang.code())
+                    .iter()
+                    .filter(|page| !page.trim().is_empty())
+                    .cloned()
+                    .collect::<Vec<String>>()
+            })
+            .filter(|pages| !pages.is_empty())
     }
 
     /// Le titre de l'exercice en cours, pour nommer la fiche.
@@ -1649,6 +1695,49 @@ impl NamsdecApp {
             .as_deref()
             .and_then(|id| namsdec_exercises::find(&self.exercise_packs, id))
             .map(|ex| ex.title.get(self.lang.code()).to_owned())
+    }
+
+    /// CE QU'UNE PAGE DE THÉORIE PREND EN HAUTEUR, mesuré en la
+    /// dessinant pour de vrai — mais dans le vide.
+    ///
+    /// UN `Ui` À PART, ET NON UN ENFANT DE CELUI-CI : un enfant, même
+    /// invisible, laisse sa trace dans la mise en page de son parent.
+    /// Celui-ci est construit sur le contexte, dans sa propre couche,
+    /// invisible et désactivé, à cent mille pixels de l'écran.
+    ///
+    /// LA MÊME LARGEUR que la zone de lecture, puisque c'est elle qui
+    /// décide du nombre de lignes : mesurer sur une autre largeur
+    /// reviendrait à mesurer un autre texte.
+    fn hauteur_d_une_page_de_theorie(
+        &self,
+        ui: &egui::Ui,
+        largeur: f32,
+        page: &str,
+        pied: &str,
+    ) -> f32 {
+        let loin = egui::Rect::from_min_size(
+            egui::pos2(-100_000.0, -100_000.0),
+            egui::vec2(largeur, 100_000.0),
+        );
+        let id = egui::Id::unique(("theorie_mesure", page.len()));
+        let mut mesure = egui::Ui::new(
+            ui.ctx().clone(),
+            id,
+            egui::UiBuilder::new()
+                .max_rect(loin)
+                .layer_id(egui::LayerId::new(egui::Order::Background, id))
+                .sizing_pass()
+                .invisible(),
+        );
+        mesure.set_style(ui.style().clone());
+        // CE QUE LA PAGE A CONSOMMÉ, et non le rectangle du `Ui` : on
+        // vient de lui offrir cent mille pixels, et un rectangle
+        // minimal n'a pas la même origine des deux côtés. La hauteur
+        // se compte donc de la même façon ici et là-bas — ce que le
+        // curseur a descendu.
+        let haut = mesure.cursor().top();
+        peindre_une_page_de_theorie(&mut mesure, self.theme, self.lang, page, pied);
+        mesure.cursor().top() - haut
     }
 
     /// LA THÉORIE DANS SA PROPRE FENÊTRE.
@@ -1671,12 +1760,37 @@ impl NamsdecApp {
     pub(crate) fn theorie_window_ui(&mut self, ctx: &egui::Context) {
         let s = strings(self.lang);
         let theme = self.theme;
-        let Some(théorie) = self.theorie_de_l_exercice() else {
+        let Some(pages) = self.theorie_de_l_exercice() else {
             // L'exercice a changé pour un qui n'a pas de théorie : la
             // fenêtre se referme plutôt que de rester vide.
             self.show_theorie = false;
             return;
         };
+        // LA PAGE EST BORNÉE ICI, et non là où on la change. Changer
+        // de langue change le nombre de pages d'une série qui n'en
+        // aurait pas autant des deux côtés, et une page hors bornes
+        // viderait la fenêtre sans rien dire.
+        let combien = pages.len();
+        self.theorie_page = self.theorie_page.min(combien - 1);
+        let théorie = pages[self.theorie_page].clone();
+        // LES FLÈCHES TOURNENT LA PAGE, et elles sont prises avant que
+        // la fenêtre ne soit peinte : la zone de lecture ne défile pas
+        // — c'est tout le contrat d'une page —, donc elles n'ont rien
+        // à faire d'autre ici.
+        if combien > 1 {
+            let (mut reculer, mut avancer) = (false, false);
+            ctx.input_mut(|i| {
+                reculer = i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowLeft);
+                avancer = i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowRight);
+            });
+            if reculer {
+                self.theorie_page = self.theorie_page.saturating_sub(1);
+            }
+            if avancer && self.theorie_page + 1 < combien {
+                self.theorie_page += 1;
+            }
+        }
+        let page_lue = self.theorie_page;
         let titre = self.titre_de_l_exercice().unwrap_or_default();
         // LA PLACE, relevée avant d'entrer dans la fenêtre : la zone de
         // travail est un champ de l'application, et la fermeture ci-
@@ -1689,6 +1803,7 @@ impl NamsdecApp {
         let mut open = self.show_theorie;
         let mut fermer = false;
         let mut fiche_demandée: Option<String> = None;
+        let mut tourner: Option<usize> = None;
         egui::Window::new(s.etabli_exercise_theory)
             .id(egui::Id::unique(THEORIE_WINDOW))
             .open(&mut open)
@@ -1716,28 +1831,103 @@ impl NamsdecApp {
                     ui.colored_label(theme.text, egui::RichText::new(&titre).strong());
                 });
                 ui.add_space(8.0);
-                zone_de_lecture(ui, "theorie_corps", place, barre_d_action(ui), |ui| {
-                    // UN PARAGRAPHE PAR IDÉE, et de l'air entre
-                    // eux. Le texte les sépare par une ligne vide,
-                    // comme partout ailleurs ; les coller en ferait
-                    // un mur que personne ne lit jusqu'au bout.
-                    for (rang, paragraphe) in théorie.split("\n\n").enumerate() {
-                        let paragraphe = paragraphe.trim();
-                        if paragraphe.is_empty() {
-                            continue;
-                        }
-                        if rang > 0 {
-                            ui.add_space(10.0);
-                        }
-                        if let Some(mot) =
-                            prose_avec_fiches_et_notions(ui, theme, self.lang, paragraphe, true)
-                        {
+                // LA HAUTEUR DE LA PLUS HAUTE PAGE, MESURÉE.
+                //
+                // Une zone de lecture se rétracte sur son contenu, donc
+                // une fiche de cinq pages changerait cinq fois de
+                // hauteur — et les deux flèches, qui sont en bas,
+                // monteraient et descendraient sous le pointeur. On
+                // clique « Suivante », la fenêtre raccourcit, et le
+                // second clic tombe à côté du bouton qu'on visait.
+                // Mesuré sur « Seize registres, quatre largeurs » :
+                // 396, 411, 426, 426 et 411 pixels pour ses cinq pages.
+                //
+                // Ce n'est pas une hauteur écrite à la main : les pages
+                // sont dessinées POUR DE VRAI, dans le vide, et c'est
+                // la plus haute qui décide. Le même idiome que la barre
+                // du mode débutant, et pour la même raison — un seuil
+                // écrit à la main est un seuil à corriger au premier
+                // texte un peu long.
+                //
+                // LA LARGEUR DE LA MESURE EST CELLE DE LA ZONE, et non
+                // celle de la fenêtre : les marges et la place de
+                // l'ascenseur s'en retranchent, et mesurer trop large
+                // donne des pages d'une ligne trop courtes.
+                let haute = if combien > 1 {
+                    let large = ui.available_width() - ui.spacing().item_spacing.x * 2.0;
+                    Some(
+                        pages
+                            .iter()
+                            .map(|page| {
+                                self.hauteur_d_une_page_de_theorie(
+                                    ui,
+                                    large,
+                                    page,
+                                    s.etabli_exercise_theory_sheets,
+                                )
+                            })
+                            .fold(0.0_f32, f32::max),
+                    )
+                } else {
+                    None
+                };
+                zone_de_lecture_haute(
+                    ui,
+                    "theorie_corps",
+                    place,
+                    barre_d_action(ui),
+                    haute,
+                    |ui| {
+                        if let Some(mot) = peindre_une_page_de_theorie(
+                            ui,
+                            theme,
+                            self.lang,
+                            &théorie,
+                            s.etabli_exercise_theory_sheets,
+                        ) {
                             fiche_demandée = Some(mot);
                         }
-                    }
-                    ui.add_space(6.0);
-                    ui.colored_label(theme.dim, s.etabli_exercise_theory_sheets);
-                });
+                    },
+                );
+                // TOURNER LA PAGE, quand il y en a plusieurs.
+                //
+                // Rien ne paraît pour une théorie d'une seule page : un
+                // « 1 / 1 » et deux flèches mortes font croire qu'on a
+                // raté quelque chose.
+                //
+                // LE COMPTE EST ÉCRIT, et non seulement les flèches.
+                // Savoir qu'il reste trois pages change la façon de
+                // lire la première — on ne cherche plus à tout y
+                // trouver.
+                if combien > 1 {
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        let premier = page_lue == 0;
+                        let dernier = page_lue + 1 >= combien;
+                        let flèche = |ui: &mut egui::Ui, texte: &str, actif: bool| {
+                            ui.add_enabled(
+                                actif,
+                                egui::Button::new(texte)
+                                    .stroke(egui::Stroke::new(1.0, theme.dim))
+                                    .min_size(egui::vec2(104.0, 0.0)),
+                            )
+                            .clicked()
+                        };
+                        if flèche(ui, s.etabli_exercise_theory_prev, !premier) {
+                            tourner = Some(page_lue.saturating_sub(1));
+                        }
+                        if flèche(ui, s.etabli_exercise_theory_next, !dernier) {
+                            tourner = Some(page_lue + 1);
+                        }
+                        ui.add_space(6.0);
+                        ui.colored_label(
+                            theme.dim,
+                            s.etabli_exercise_theory_page
+                                .replace("{n}", &(page_lue + 1).to_string())
+                                .replace("{total}", &combien.to_string()),
+                        );
+                    });
+                }
                 // « OK » APRÈS LA ZONE, ET NON DANS UN PANNEAU ANCRÉ.
                 //
                 // La fiche d'instruction ancre le sien en bas, parce
@@ -1755,6 +1945,9 @@ impl NamsdecApp {
                 }
             });
         self.show_theorie = open && !fermer;
+        if let Some(page) = tourner {
+            self.theorie_page = page.min(combien - 1);
+        }
         if let Some(mot) = fiche_demandée {
             self.open_help(&mot);
             self.show_help = true;

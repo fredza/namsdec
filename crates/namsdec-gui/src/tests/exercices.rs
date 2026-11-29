@@ -501,12 +501,22 @@ fn the_built_in_pack_is_a_course_in_order() {
             "prevoir_division",
             "immediats",
             "prevoir_tous_les_bits",
+            // LE PALIER PRATIQUE SUIT LA MÊME RÈGLE QUE LE
+            // PREMIER : chaque notion qu'il fait écrire a son
+            // étape de prévision, juste après celle qui
+            // l'enseigne. Les quatre lectures qu'il avait
+            // étaient toutes rangées à la fin, loin de ce
+            // qu'elles éprouvent.
             "decalages",
+            "prevoir_decalage",
             "compter_bits",
+            "prevoir_compte_bits",
             "multiplier",
             "division",
+            "prevoir_quotient_reste",
             "memoire",
             "tailles",
+            "prevoir_lecture_octet",
             "boutisme",
             "donnees",
             "tableau",
@@ -514,92 +524,137 @@ fn the_built_in_pack_is_a_course_in_order() {
             "recherche",
             "adresses",
             "min_max",
+            "prevoir_index_borne",
             "pair_impair",
             "occurrences",
+            "prevoir_recherche",
             "inverser_tableau",
             "borne",
             "puissances",
             "somme_moyenne",
+            "prevoir_somme",
             "tableau_octets",
-            "memmove",
+            "prevoir_octet_choisi",
+            // Remplir avant déplacer : « Copier des zones qui se
+            // chevauchent » demandait `std`, `rep` et `cld` d'un
+            // coup, et `rep` s'introduit tout seul ici.
             "remplir",
+            "memmove",
+            "prevoir_sens",
             "bit_scan",
+            "prevoir_bit_scan",
             "adc_128",
+            "prevoir_retenue",
             "table_conversion",
             "padding",
             // La rétro-ingénierie entre ici : lire un fichier avant
             // de lire son code.
             "re_entete",
+            "prevoir_signature",
             "re_chaines",
             "re_position_adresse",
-            "prevoir_decalage",
-            "prevoir_somme",
-            "prevoir_octet_choisi",
-            "prevoir_appel_systeme",
             "chaine",
             "chaines",
             "comparer_chaines",
             "lire_nombre",
+            // Les étapes de lecture du palier Structures sont auprès
+            // de la notion qu'elles éprouvent, et non rangées en bloc
+            // à la fin : « Ce que la pile rend d'abord » venait
+            // trente-quatre étapes après `pile`.
+            "prevoir_signe",
             "macros",
             "structure",
+            "prevoir_structure",
             "branchements",
             "sans_branche",
+            "prevoir_cmov",
             "pile",
+            "prevoir_pile",
             "appels",
             "convention",
+            "prevoir_convention",
             "recursion",
+            "prevoir_recursion",
             "fibonacci",
+            "prevoir_xadd",
             "cadre",
+            "prevoir_cadre",
             "pile_locale",
             "tri",
             "longueur_chaine",
+            "prevoir_repne",
             "inverser_chaine",
             "compter_mots",
             "pile_inverse",
             "args_pile",
             "pointeur_fonction",
+            // La première étape qui fait ÉCRIRE un `call` est celle
+            // du pointeur de fonction : partout ailleurs, l'appel est
+            // déjà dans le sujet. Sa prévision va donc ici.
+            "prevoir_appel_indirect",
             "alignement",
+            "prevoir_alignement",
             "concatener",
             "premier_mot",
             "recursion_terminale",
             "tri_insertion",
             "recherche_binaire",
+            "prevoir_dichotomie",
             "liste_chainee",
+            "prevoir_liste",
             "transposee",
             // Ce qu'un contrôle d'accès a l'air d'être, vu du
             // désassemblage.
             "re_comparaison",
             "re_derouler",
             "re_table_sauts",
-            "prevoir_pile",
-            "prevoir_signe",
-            "prevoir_convention",
             "sortie",
             "entree",
+            // L'appel système s'enseigne ICI, et la prévision le
+            // suivait de quarante étapes en arrière : elle était
+            // au palier Pratique, devant « Parler au système ».
+            "prevoir_appel_systeme",
             "tas",
+            // Le palier Maîtrise ferme la règle : dix lectures de
+            // plus, chacune auprès de sa notion. `lea` s'y trouve,
+            // parce que c'est ici qu'on l'ÉCRIT pour la première
+            // fois après l'avoir lu partout.
+            "prevoir_tas",
             "flottants",
+            "prevoir_flottants",
             "simd",
+            "prevoir_simd",
             "afficher",
             "majuscules",
             "debordement",
             "protection",
             "hexa_affichage",
+            "prevoir_rotation_hexa",
             "xor_chiffrement",
             "somme_controle",
             "canari",
             "prevoir_canari",
+            // `andpd` seule, sur l'idiome de `fabs`, avant l'étape
+            // qui en demande trois.
+            "valeur_absolue",
             "flottants_masque",
+            "prevoir_masque_flottant",
             "simd_somme",
+            "prevoir_somme_horizontale",
             "flottants_conversion",
+            "prevoir_conversion",
             "table_ascii",
             "afficher_signe",
+            "prevoir_neg_limite",
             "echo",
             // Ce qu'un programme fait pour ne pas être lu, et ce
             // qu'on y répond.
             "re_chaines_cachees",
             "re_antidebogage",
             "re_int3",
+            "prevoir_int3",
             "re_entropie",
+            "prevoir_setg",
             "re_gadget",
             "re_un_octet",
         ]
@@ -729,7 +784,7 @@ fn the_course_is_discoverable_before_it_is_loaded() {
     }
     // Le texte d'accueil est à l'écran, avec sa mention du parcours.
     assert!(
-        painted.contains("cent cinquante et un exercices"),
+        painted.contains("cent quatre-vingt-un exercices"),
         "{painted}"
     );
 }
@@ -890,8 +945,8 @@ fn the_course_remembers_where_one_stopped() {
         "l'étape en cours se voit sans avoir à la chercher : {painted}"
     );
     // Le rang dans le parcours, aussi : le tableau est la
-    // soixante-cinquième des cent cinquante et une étapes.
-    assert!(painted.contains("65/151"), "{painted}");
+    // soixante-neuvième des cent quatre-vingt-un étapes.
+    assert!(painted.contains("69/181"), "{painted}");
 }
 
 /// Un parcours se suit : l'étape suivante est à un clic, sans avoir à
@@ -943,7 +998,7 @@ fn the_course_offers_the_next_step() {
     }
     assert!(painted.contains("Étape suivante"), "{painted}");
     assert!(
-        painted.contains("10/151"),
+        painted.contains("10/181"),
         "le rang de l'étape en cours : {painted}"
     );
 }
@@ -1157,7 +1212,7 @@ fn a_solved_exercise_stays_solved() {
     app.show_exercises = true;
     let painted = paint(&mut app);
     assert!(
-        painted.contains(&format!("1/151 {}", strings(app.lang).exercises_done_count)),
+        painted.contains(&format!("1/181 {}", strings(app.lang).exercises_done_count)),
         "{painted}"
     );
 }
@@ -4500,7 +4555,10 @@ fn au_palier_decouverte_le_nom_a_taper_est_sur_la_page() {
                 let mut page: Vec<&str> =
                     vec![exercise.description.get(langue), &exercise.starter_code];
                 if let Some(théorie) = &exercise.theorie {
-                    page.push(théorie.get(langue));
+                    // TOUTES SES PAGES : la fiche se lit en entier
+                    // avant d'écrire, et le nom cité en page trois est
+                    // sous les yeux comme celui de la page une.
+                    page.extend(théorie.pages(langue).iter().map(String::as_str));
                 }
                 if let Some(indice) = &exercise.hint {
                     page.push(indice.get(langue));
@@ -4530,8 +4588,90 @@ fn au_palier_decouverte_le_nom_a_taper_est_sur_la_page() {
     );
 }
 
-/// AU PALIER DÉCOUVERTE, CHAQUE NOTION ENSEIGNÉE A SON ÉTAPE DE
-/// PRÉVISION.
+/// UN TROU NE DEMANDE JAMAIS TROIS INSTRUCTIONS NEUVES À LA FOIS.
+///
+/// **La règle, et sa borne.** Une étape enseigne une chose. Deux
+/// mnémoniques vont souvent par paire pour un seul geste — `add` et
+/// `sub`, `test` et `jz`, `std` et `cld`, qui pose le sens de parcours
+/// et le remet —, et les séparer ferait deux étapes qui ne disent rien
+/// l'une sans l'autre. Trois, en revanche, est l'endroit où l'exercice
+/// cesse d'enseigner et se met à déverser : on ouvre l'étape, on ne
+/// sait pas par où commencer, et l'indice calculé nomme trois
+/// instructions dont aucune n'a jamais été vue.
+///
+/// **Ce que la mesure a trouvé, le 28 novembre 2026.** Deux étapes sur
+/// cent cinquante-deux. « Copier des zones qui se chevauchent »
+/// demandait `std`, `rep` et `cld` d'un coup ; elle venait juste AVANT
+/// « Remplir une zone d'un seul coup », qui introduit `rep` toute
+/// seule. Les deux ont été échangées : remplir d'abord, déplacer
+/// ensuite, et le trou de `memmove` ne demande plus que le sens de
+/// parcours. « Choisir entre deux flottants » demandait `andpd`,
+/// `andnpd` et `orpd` ; « La valeur absolue, en un masque » a été
+/// écrite devant elle pour poser `andpd` seule, sur l'idiome qu'un
+/// compilateur produit pour `fabs`.
+///
+/// **Ce qui est compté** : les mnémoniques que la solution emploie, que
+/// le programme de départ n'a pas, et qu'aucune étape précédente n'a
+/// jamais écrites. Un mnémonique déjà rencontré ne compte pas — une
+/// étape a le droit de s'appuyer sur tout ce qui précède, c'est même ce
+/// qu'on lui demande.
+#[test]
+fn aucun_trou_ne_demande_trois_instructions_neuves_a_la_fois() {
+    let pack = builtin_pack();
+    let mut vues: Vec<String> = Vec::new();
+    let mut trop: Vec<String> = Vec::new();
+
+    for exercice in &pack.exercises {
+        let sujet = crate::exercises::mnemoniques_du_programme(&exercice.starter_code);
+        let Some(solution) = exercice.solution.as_deref() else {
+            // Une démonstration ou une étape de lecture ne demande rien
+            // à écrire : tout ce qu'elle montre compte pour vu.
+            for mot in sujet {
+                if !vues.contains(&mot) {
+                    vues.push(mot);
+                }
+            }
+            continue;
+        };
+        let demandées = crate::exercises::mnemoniques_du_programme(solution);
+        let neuves: Vec<&String> = demandées
+            .iter()
+            .filter(|mot| !sujet.contains(mot) && !vues.contains(mot))
+            .collect();
+        // LE PALIER DÉCOUVERTE EST PLUS STRICT, et c'est une consigne :
+        // « une seule notion neuve par trou ». Les paires y comptent
+        // pour une — `add` et `sub` sont deux faces du même geste —,
+        // donc la borne y est de deux mnémoniques, pas de trois.
+        let borne = 2;
+        if neuves.len() > borne {
+            trop.push(format!(
+                "{} ({:?}) : {} instructions neuves d'un coup — {}",
+                exercice.id,
+                exercice.level,
+                neuves.len(),
+                neuves
+                    .iter()
+                    .map(|m| m.as_str())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+        for mot in demandées.into_iter().chain(sujet) {
+            if !vues.contains(&mot) {
+                vues.push(mot);
+            }
+        }
+    }
+
+    assert!(
+        trop.is_empty(),
+        "{} étape(s) déversent au lieu d'enseigner :\n  {}",
+        trop.len(),
+        trop.join("\n  ")
+    );
+}
+
+/// CHAQUE NOTION DU PARCOURS A SON ÉTAPE DE PRÉVISION.
 ///
 /// **La règle, et pourquoi elle est double.** Une notion qu'on fait
 /// écrire a une étape où on l'écrit, et une étape où l'on doit dire ce
@@ -4540,12 +4680,45 @@ fn au_palier_decouverte_le_nom_a_taper_est_sur_la_page() {
 /// sur ce que devient le bit du haut, et c'est pourtant la seule
 /// question qui compte devant un binaire qu'on n'a pas écrit.
 ///
-/// **Ce que la mesure a trouvé, le 28 novembre 2026.** Le palier faisait
-/// écrire vingt-deux notions et n'en faisait prévoir que onze. Les onze
-/// autres s'écrivaient une fois, et plus rien ne les redemandait :
-/// `xchg`, `loop`, `or`, `test`, `jz`, `movsx`, `bswap`, `setcc`, `rol`,
-/// `not`, `idiv`. Douze étapes de lecture ont été ajoutées — une par
-/// notion, et une pour la multiplication arrivée au palier.
+/// **Ce que la mesure a trouvé, le 28 novembre 2026.** Le palier
+/// Découverte faisait écrire vingt-deux notions et n'en faisait prévoir
+/// que onze. Les onze autres s'écrivaient une fois, et plus rien ne les
+/// redemandait : `xchg`, `loop`, `or`, `test`, `jz`, `movsx`, `bswap`,
+/// `setcc`, `rol`, `not`, `idiv`. Douze étapes de lecture ont été
+/// ajoutées — une par notion, et une pour la multiplication arrivée au
+/// palier.
+///
+/// **Le palier Pratique, le lendemain.** Quinze notions sans prévision
+/// — `and`, `div`, `mul`, `movzx`, `jb`, `jbe`, `je`, `jne`, `rep`,
+/// `cld`, `std`, `bsf`, `bsr`, `adc`, `sete` — et les quatre étapes de
+/// lecture qu'il avait étaient toutes rangées À LA FIN du palier, loin
+/// de ce qu'elles éprouvent : « Multiplier sans multiplier » vingt-neuf
+/// étapes après `decalages`. Neuf étapes nouvelles, et les quatre
+/// anciennes déplacées auprès de leur notion. La cinquième,
+/// « Ce que l'appel système rend », est partie au palier Maîtrise :
+/// elle faisait prévoir un `syscall` que rien n'avait encore montré.
+///
+/// **Le palier Structures, le 29 novembre au soir.** Trois notions
+/// sans prévision — `cmovl`, `xadd`, `repne` —, et le même défaut de
+/// rangement que le palier précédent, en pire : les trois seules
+/// étapes de lecture étaient les trois DERNIÈRES du palier, et
+/// « Ce que la pile rend d'abord » venait trente-quatre étapes après
+/// `pile`. Neuf étapes nouvelles — le pas d'un tableau
+/// d'enregistrements, les indicateurs qu'une instruction anodine
+/// écrase, ce qui se calcule en remontant d'une récursion, les deux
+/// opérandes de `xadd`, le repère qui ne bouge pas, ce que `repne`
+/// laisse dans RCX, ce que le réalignement avale, le nombre de tours
+/// d'une dichotomie, le maillon que personne ne visite — et les trois
+/// anciennes remontées auprès de leur notion.
+///
+/// **Le palier Maîtrise ferme la règle, le 29 novembre au soir.**
+/// Treize notions sans prévision, dont huit flottantes : `lea` —
+/// écrit pour la première fois au tas, après avoir été partout dans
+/// le sujet —, `addsd`, `paddd`, `rol`, `andpd`, `andnpd`, `orpd`,
+/// `movhlps`, `cvtsd2si`, `cvttsd2si`, `neg`, `int3`, `setg`. Dix
+/// étapes de lecture les couvrent, chacune après la sienne. Le
+/// contrôle porte désormais sur LES QUATRE PALIERS, et il n'y a plus
+/// de dette à écrire ici.
 ///
 /// **La prévision vient APRÈS**, et c'est ce que vérifie le rang. Une
 /// étape de lecture placée avant celle qui enseigne la notion ferait
@@ -4560,7 +4733,7 @@ fn au_palier_decouverte_le_nom_a_taper_est_sur_la_page() {
 /// tous les trois exercices. C'est l'étape qui ENSEIGNE la notion,
 /// c'est-à-dire la première qui la fait écrire, qui doit être suivie.
 #[test]
-fn au_palier_decouverte_chaque_notion_a_son_etape_de_prevision() {
+fn chaque_notion_du_parcours_a_son_etape_de_prevision() {
     let pack = builtin_pack();
 
     // CE QU'UNE ÉTAPE DE LECTURE FAIT PRÉVOIR : les mnémoniques du
@@ -4593,10 +4766,22 @@ fn au_palier_decouverte_chaque_notion_a_son_etape_de_prevision() {
         }
     }
 
+    // LES QUATRE PALIERS. La règle a été fermée palier par palier —
+    // Découverte le 28 novembre, Pratique, Structures puis Maîtrise le
+    // 29 —, et chaque fois le relevé a trouvé des notions qui
+    // s'écrivaient une fois sans que rien ne les redemande. Il n'y a
+    // plus de palier hors de portée : une notion neuve ajoutée
+    // n'importe où doit maintenant venir avec sa lecture.
+    let soumis = [
+        namsdec_exercises::Level::Discovery,
+        namsdec_exercises::Level::Practice,
+        namsdec_exercises::Level::Structures,
+        namsdec_exercises::Level::Mastery,
+    ];
     let mut sans: Vec<String> = Vec::new();
     let mut tenues = 0;
     for (mot, (rang, id)) in &enseignée {
-        if pack.exercises[*rang].level != namsdec_exercises::Level::Discovery {
+        if !soumis.contains(&pack.exercises[*rang].level) {
             continue;
         }
         let après = prévues
@@ -4611,8 +4796,8 @@ fn au_palier_decouverte_chaque_notion_a_son_etape_de_prevision() {
 
     assert!(
         sans.is_empty(),
-        "{} notion(s) du palier Découverte s'écrivent sans qu'aucune étape \
-         de lecture ne les fasse jamais prévoir :\n  {}",
+        "{} notion(s) du parcours s'écrivent sans qu'aucune \
+         étape de lecture ne les fasse jamais prévoir :\n  {}",
         sans.len(),
         sans.join("\n  ")
     );
@@ -4620,8 +4805,8 @@ fn au_palier_decouverte_chaque_notion_a_son_etape_de_prevision() {
     // les étapes deviendraient des démonstrations passerait au vert
     // sans rien vérifier.
     assert!(
-        tenues >= 20,
-        "seulement {tenues} notions relevées au palier Découverte"
+        tenues >= 58,
+        "seulement {tenues} notions relevées sur le parcours"
     );
 }
 
@@ -4667,8 +4852,9 @@ fn aucun_texte_de_la_serie_ne_demande_un_signe_que_la_police_n_a_pas() {
                 textes.push(("solution", solution.as_str()));
             }
             if let Some(théorie) = &exercice.theorie {
-                textes.push(("théorie", théorie.fr.as_str()));
-                textes.push(("théorie", théorie.en.as_str()));
+                for page in théorie.fr.iter().chain(théorie.en.iter()) {
+                    textes.push(("théorie", page.as_str()));
+                }
             }
             if let Some(indice) = &exercice.hint {
                 textes.push(("indice", indice.fr.as_str()));
@@ -4900,6 +5086,164 @@ fn le_carnet_des_notions_suit_les_etapes_reussies() {
     assert!(après.len() > notions.len(), "il grandit : {après:?}");
 }
 
+/// UNE THÉORIE COMPLÈTE SE LIT EN PAGES, ET ON LES TOURNE.
+///
+/// **Ce que les pages ont permis.** Une fiche se lit d'un trait, donc
+/// elle tient sous les yeux, donc elle était bornée à ce qu'une fenêtre
+/// montre — deux mille caractères environ. Demande du 28 novembre
+/// 2026 : « fais une théorie par étapes, il faut qu'elle soit plus
+/// complète, exemple décomposition d'un registre 64 bits en
+/// 32 16 8 4 ». Le texte se découpe donc en pages, et la fiche en
+/// montre une à la fois.
+///
+/// **Trois choses se vérifient ici**, et la troisième est celle qu'on
+/// oublie : le compte est écrit ; une flèche tourne vraiment la page ;
+/// et une théorie d'une seule page ne montre NI compte NI flèches — un
+/// « 1 / 1 » et deux boutons morts feraient croire qu'on a raté
+/// quelque chose.
+#[test]
+fn une_theorie_en_pages_se_tourne_et_dit_ou_l_on_en_est() {
+    let s = strings(Lang::Fr);
+    let mut app = app_with_exercises();
+    app.debutant = true;
+    app.load_exercise_now("namsdec/largeurs_famille");
+    app.show_theorie = true;
+
+    let théorie = namsdec_exercises::find(&app.exercise_packs, "namsdec/largeurs_famille")
+        .and_then(|ex| ex.theorie.clone())
+        .expect("cette étape porte une théorie");
+    let combien = théorie.combien("fr");
+    assert!(combien >= 3, "elle se lit en pages : {combien}");
+
+    // Ce qu'on reconnaît d'une page, pris dans la série plutôt
+    // qu'écrit ici : un extrait recopié passerait au vert le jour où
+    // la série en change.
+    let extrait = |page: usize| -> String {
+        théorie
+            .page("fr", page)
+            .replace(['*', '`'], "")
+            .split_whitespace()
+            .take(7)
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+
+    // 1. LA PREMIÈRE PAGE, ET LE COMPTE.
+    let peint = paint(&mut app);
+    assert!(
+        peint.contains(&extrait(0)),
+        "la fiche s'ouvre sur sa première page : {peint:.400}"
+    );
+    let compte = s
+        .etabli_exercise_theory_page
+        .replace("{n}", "1")
+        .replace("{total}", &combien.to_string());
+    assert!(peint.contains(&compte), "et dit où l'on en est : {peint}");
+    assert!(
+        peint.contains(s.etabli_exercise_theory_next),
+        "et propose la suivante : {peint}"
+    );
+
+    // 2. ON TOURNE : la page suivante est peinte, la précédente ne
+    //    l'est plus.
+    app.theorie_page = 1;
+    let peint = paint(&mut app);
+    assert!(
+        peint.contains(&extrait(1)),
+        "la seconde page est peinte : {peint:.400}"
+    );
+    assert!(
+        !peint.contains(&extrait(0)),
+        "et la première ne l'est plus — on tourne, on n'empile pas"
+    );
+
+    // 3. UNE SEULE PAGE : NI COMPTE, NI FLÈCHES.
+    let mut seule = app_with_exercises();
+    seule.debutant = true;
+    seule.load_exercise_now("namsdec/largeurs_famille");
+    for pack in &mut seule.exercise_packs {
+        for exercice in &mut pack.exercises {
+            if let Some(théorie) = &mut exercice.theorie {
+                théorie.fr.truncate(1);
+                théorie.en.truncate(1);
+            }
+        }
+    }
+    seule.show_theorie = true;
+    let peint = paint(&mut seule);
+    assert!(
+        peint.contains(s.etabli_exercise_theory_for),
+        "la fiche est bien ouverte : {peint:.300}"
+    );
+    assert!(
+        !peint.contains(s.etabli_exercise_theory_next),
+        "une théorie d'une seule page ne montre pas de flèche : {peint}"
+    );
+    assert!(!peint.contains("Page 1"), "ni de compte de pages : {peint}");
+}
+
+/// LA FICHE NE SAUTE PAS D'UNE PAGE À L'AUTRE.
+///
+/// Une théorie complète se lit en pages, et les deux flèches qui les
+/// tournent sont en bas de la fenêtre. Si la fenêtre se redimensionne à
+/// chaque page — ce qu'une fenêtre egui fait par défaut, puisqu'elle
+/// prend la taille de son contenu —, les flèches montent et descendent
+/// sous le pointeur. On clique « Suivante », la fenêtre raccourcit, et
+/// le second clic tombe à côté du bouton qu'on visait.
+///
+/// La fiche doit donc garder LA MÊME HAUTEUR pour toutes les pages
+/// d'une même théorie. Non pas une hauteur écrite à la main — ce serait
+/// un seuil de plus à corriger au premier texte un peu long —, mais
+/// celle de sa page la plus haute, mesurée.
+///
+/// Le relevé porte sur « Seize registres, quatre largeurs », la théorie
+/// la plus longue du parcours et celle qui a cinq pages.
+#[test]
+fn la_fiche_de_theorie_garde_la_meme_hauteur_d_une_page_a_l_autre() {
+    let écran = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280.0, 800.0));
+    let pack = builtin_pack();
+    let théorie = pack
+        .by_id("largeurs_famille")
+        .and_then(|ex| ex.theorie.clone())
+        .expect("cette étape porte une théorie");
+    let combien = théorie.combien("fr");
+    assert!(combien >= 3, "elle se lit en pages : {combien}");
+
+    let mut hauteurs: Vec<(usize, f32, f32)> = Vec::new();
+    for page in 0..combien {
+        let ctx = egui::Context::default();
+        let mut app = NamsdecApp::default();
+        app.apply_theme(&ctx);
+        app.exercises = true;
+        app.exercise_packs = vec![builtin_pack()];
+        app.load_exercise_now("namsdec/largeurs_famille");
+        app.show_theorie = true;
+        app.theorie_page = page;
+        let entrée = egui::RawInput {
+            screen_rect: Some(écran),
+            ..Default::default()
+        };
+        // Vingt images : une fenêtre est AMENÉE à sa taille, et une
+        // fiche qui vient de changer de page l'est en plusieurs fois.
+        for _ in 0..20 {
+            let mut image = ctx.run_ui(entrée.clone(), |ui| app.draw(ui));
+            image.textures_delta.clear();
+        }
+        let cadre = egui::AreaState::load(&ctx, egui::Id::unique(THEORIE_WINDOW))
+            .map(|a| a.rect())
+            .unwrap_or(egui::Rect::NOTHING);
+        hauteurs.push((page + 1, cadre.height(), cadre.width()));
+    }
+
+    let basse = hauteurs.iter().map(|(_, h, _)| *h).fold(f32::MAX, f32::min);
+    let haute = hauteurs.iter().map(|(_, h, _)| *h).fold(0.0, f32::max);
+    assert!(
+        haute - basse < 2.0,
+        "la fiche change de hauteur en tournant la page — les flèches \
+         bougent sous le pointeur : {hauteurs:?}"
+    );
+}
+
 /// L'INDICE SE CACHE COMME IL SE MONTRE.
 ///
 /// « Quand on clique sur indice plus moyen de le cacher » (16 novembre
@@ -5052,11 +5396,20 @@ fn l_enonce_mene_aux_fiches() {
 #[test]
 fn la_scene_de_la_theorie_porte_la_plus_longue() {
     let pack = builtin_pack();
+    // LA PLUS LONGUE PAGE, et non la plus longue théorie : c'est une
+    // page que la fenêtre montre, et c'est donc une page qui peut la
+    // faire défiler. Une théorie de cinq pages courtes ne mesure rien.
     let longueur = |exercice: &namsdec_exercises::Exercise| {
         exercice
             .theorie
             .as_ref()
-            .map(|t| t.fr.chars().count().max(t.en.chars().count()))
+            .map(|t| {
+                t.fr.iter()
+                    .chain(t.en.iter())
+                    .map(|page| page.chars().count())
+                    .max()
+                    .unwrap_or(0)
+            })
             .unwrap_or(0)
     };
     let du_banc = pack
@@ -5116,7 +5469,7 @@ fn la_theorie_s_ouvre_dans_sa_fiche() {
     // Même raison pour les accents graves : ils découpent le texte en
     // morceaux cliquables, donc en galleys séparées.
     let début: String = théorie
-        .fr
+        .page("fr", 0)
         .replace(['*', '`'], "")
         .split_whitespace()
         .take(7)

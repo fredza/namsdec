@@ -329,7 +329,7 @@ request, and writes the full command out before running it.
 ## The guide
 
 A **PDF user guide** ships with every release:
-[`docs/guide-namsdec-1.0.3-beta.1-en.pdf`](docs/guide-namsdec-1.0.3-beta.1-en.pdf)
+[`docs/guide-namsdec-1.0.4-beta.1-en.pdf`](docs/guide-namsdec-1.0.4-beta.1-en.pdf)
 — installing, getting started, every panel, stepping, memory, the
 manual, the flow graph, the exercise path, reverse engineering, the
 shortcuts and the known limits.
@@ -443,7 +443,7 @@ setting is kept.
 
 ### The exercises
 
-**Each of the one hundred and fifty-one carries its own theory
+**Each of the one hundred and eighty-one carries its own theory
 card.** Not the brief, not the hint: the brief says what is asked, the
 hint says where to look when you are stuck, and the theory says the
 mechanism the exercise rests on — what a loop is when the processor has
@@ -451,13 +451,31 @@ none, why writing `eax` wipes the top of `rax`, what a calling
 `convention` is not obliged to guarantee. You read it before trying, and
 it will serve ten other steps.
 
+**It reads in pages.** A window shows what fits under the eye — about
+two thousand characters, measured: beyond that it starts scrolling, and
+a text read BEFORE you begin should not make you hunt for the rest. So
+that was the ceiling on what a theory could say, and it was too low:
+the structure of a register, its four widths, the two naming families,
+the write rule and what does not exist do not fit in one window. The
+text is now cut into pages you turn — two arrows and the count at the
+bottom of the card — each fitting in one go, and the whole theory has
+no limit any more. **Eighteen steps of the Discovery level** have three
+to five; "Sixteen registers, four widths" went from 2,015 to 5,303
+characters. **Nine of the Practice level and nine of the Structures
+level** have three, and **nine of the Mastery level** as well: the
+course carries 274 pages of theory per language, over forty-five
+steps. A pack written by somebody else keeps the simple format: a
+string makes one page, a list of strings makes several.
+
 It quotes, between backticks, the words that have a card, and the
 interface turns those into **clickable cross-references** — to
 instructions as well as to concepts. Nothing is held by hand: a test
 checks that every theory, in both languages, quotes at least one card
 that really exists, that it does not merely repeat its brief, that none
-is written twice, that it carries a **worked example with numbers**, and
-that it fits within the reading bounds of its window.
+is written twice, that it carries a **worked example with numbers on
+every page**, and that each page fits within the reading bounds of its
+window — measured page by page, in both languages, by rendering them at
+1280×800.
 
 It is written **for a beginner**: one idea per paragraph, short
 sentences, an example with real numbers, and the trap at the end. The
@@ -475,7 +493,7 @@ states were bad: unfolded it pushed the **goal** below the fold (four
 tests said so), folded for that reason it never opened. A window settles
 both, and finally gives a teaching text the room it asks for.
 
-Thirty exercises ask you to **read** rather than to write: the program
+Thirty-nine exercises ask you to **read** rather than to write: the program
 is given complete, a question is asked — "what is RAX at the halt?" —
 and you answer before running. The verdict does not hand you the right
 answer: you get it by running, that is, by doing what the exercise
@@ -485,7 +503,7 @@ the answer written in the pack is the one the machine gives**: a test
 assembles each of those programs, runs it and checks — an answer written
 by hand in a JSON file is a claim; put to the emulator it is a fact.
 
-One hundred and thirteen of the hundred and fifty-one carry a
+One hundred and fourteen of the hundred and sixty-one carry a
 **checkable goal** (`rax == 0xf`): the processor banner says "reached"
 or "not yet", instead of leaving you to verify by eye. What has been
 passed once stays passed: a badge in the list, a count at the head of
@@ -501,7 +519,7 @@ figure no solution attains would be worse than giving none. An installed
 pack can carry them too — the `goal` field of the JSON file, and
 `question` + `answer` for a reading exercise.
 
-A path of one hundred and fifty-one exercises ships with the program,
+A path of one hundred and eighty-one exercises ships with the program,
 arranged in four levels of rising difficulty:
 
 - **Discovery** (56) — **the program first**: the four lines of the
@@ -528,7 +546,7 @@ arranged in four levels of rising difficulty:
   placed right after the step that teaches it: write, then predict,
   rather than write, then move on — what `cmp` writes nowhere, what
   `loop` does not read, the single byte a `setcc` sets.
-- **Practice** (33) — shifts, bit counting, multiplication, division,
+- **Practice** (41) — shifts, bit counting, multiplication, division,
   memory, operand sizes, byte order, declared data, arrays, matrices,
   searching, address computation, minimum and maximum, parity,
   occurrences, in-place reversal, branchless clamping, powers of two,
@@ -536,9 +554,14 @@ arranged in four levels of rising difficulty:
   with `rep stosb`, bit scanning, 128-bit addition, conversion tables,
   alignment and the holes in a struct. Then **reverse engineering**
   begins, before you even read code: a file's signature, what `strings`
-  lets you see, position in the file against address in memory. And
-  three **prediction** exercises.
-- **Structures** (36) — strings, string instructions, string
+  lets you see, position in the file against address in memory.
+  **Twelve** of these steps are **prediction** exercises, and the level
+  follows the same rule as the first: every notion it makes you write
+  has one, placed right after the step that teaches it. **Nine
+  theories** of the level — memory, operand sizes, byte order, declared
+  data, arrays, address computation, shifts, multiplication and
+  division — read in three pages each.
+- **Structures** (46) — strings, string instructions, string
   comparison, text to number, macros, records and fields, jump tables,
   branchless choice, the stack, calls, the calling convention,
   recursion, Fibonacci, the stack frame, local arrays, sorting, `strlen`
@@ -548,12 +571,32 @@ arranged in four levels of rising difficulty:
   search, linked lists, transposition. On the **reverse engineering**
   side: the comparison and the jump that depends on it, unrolling a
   computation rather than running it, a switch seen from the
-  disassembly. Two **prediction** exercises: what the stack returns
-  first, and `ja` which is not `jg`.
-- **Mastery** (26) — output, input, the heap, floating point, SIMD,
+  disassembly. **Thirteen prediction** exercises, and the level follows
+  the rule of the first two: every notion it makes you write has one,
+  placed just after the step that teaches it. The stride of an array of
+  records — the whole size, not a field's —, the flags an innocent
+  `inc` clobbers between a `cmp` and a `cmovl`, what is computed on the
+  way back up from a recursion, the two operands `xadd` writes, the
+  `rbp` landmark that does not move when `rsp` does, what `repne scasb`
+  leaves in RCX, the table of an indirect call and its index starting
+  at zero, the eight bytes `and rsp, -16` swallows, the number of
+  rounds of a bisection — there is no easy case —, and the link a
+  linked list never visits. **Nine theories** of the level — strings,
+  the preprocessor, records, switches, the stack, the call, the
+  convention, recursion, the stack frame — read in three pages each.
+- **Mastery** (38) — output, input, the heap, floating point, SIMD,
   decimal and hexadecimal printing, upper-casing, overflow, protections,
   XOR encryption, checksums, a canary placed by hand, vector selection
-  by mask, vector sums, truncation against rounding.
+  by mask, vector sums, truncation against rounding. **Twelve
+  prediction** exercises, which close the rule for the whole course: an
+  address or what it holds, one tenth plus two tenths, the carry that
+  does not cross from one vector lane to the next, four notches for one
+  hexadecimal digit, the N of `andnpd` falling on the first operand,
+  the half that comes down, minus three and a half rounded to even, the
+  number that cannot be negated, three bytes and three signals, and
+  "greater, but to whom?". **Nine theories** of the level — output,
+  input, the heap, floats, vector arithmetic, overflow, permissions,
+  the canary, decimal printing — read in three pages each.
 
 **The path is not in the binary**: it is a data file, and yours is added
 the same way.

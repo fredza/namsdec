@@ -386,6 +386,10 @@ impl NamsdecApp {
         // l'étape qu'on quitte : rendu sur la suivante, il dirait
         // « Réussi » devant un programme qu'on n'a pas encore écrit.
         self.verification_demandee = false;
+        // LA THÉORIE REPART DE SA PREMIÈRE PAGE. Elle se lit en pages,
+        // et la page trois de l'étape qu'on quitte ne veut rien dire
+        // dans celle qu'on ouvre — quand elle en a une.
+        self.theorie_page = 0;
         // Le code de départ est pris MAINTENANT : il appartient à la
         // série, pas au tampon, et l'emprunter une seule fois évite de
         // refaire `find` après chaque déplacement d'onglet.

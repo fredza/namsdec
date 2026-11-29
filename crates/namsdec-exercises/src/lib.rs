@@ -54,6 +54,87 @@ impl Text {
     }
 }
 
+/// UNE THÉORIE, EN PAGES.
+///
+/// **Pourquoi des pages, et non un texte plus long.** La fiche se lit
+/// AVANT d'essayer, donc d'un trait : un contrôle du banc refuse
+/// qu'elle demande de défiler sur un écran de 1280×800, et cela plafonne
+/// un texte d'un seul tenant à deux mille caractères environ. C'est
+/// assez pour énoncer une mécanique, et trop court pour l'enseigner —
+/// la structure d'un registre, ses quatre largeurs, les deux familles
+/// de noms et la règle d'écriture ne tiennent pas dans une fenêtre.
+///
+/// Le texte se découpe donc en pages qu'on tourne. Chacune tient sous
+/// les yeux, chacune porte une idée, et la théorie entière n'a plus de
+/// limite autre que celle du bon sens.
+///
+/// **Le format le dit comme on l'écrit** : une chaîne reste une page
+/// unique, une liste de chaînes fait autant de pages. Une série écrite
+/// avant que cela existe se lit donc sans rien changer.
+///
+/// ```json
+/// "theorie": { "fr": ["La première page…", "La seconde…"], "en": [] }
+/// ```
+///
+/// Les deux langues ont le même nombre de pages dans la série livrée —
+/// un contrôle le vérifie —, parce que le numéro de page est partagé :
+/// passer au français sur la page trois d'un texte anglais qui n'en a
+/// que deux ne mènerait nulle part.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Theorie {
+    pub fr: Vec<String>,
+    pub en: Vec<String>,
+}
+
+impl Theorie {
+    /// Une théorie d'une seule page, dans les deux langues.
+    pub fn une_page(text: &Text) -> Self {
+        Self {
+            fr: vec![text.fr.clone()],
+            en: vec![text.en.clone()],
+        }
+    }
+
+    /// Les pages, dans la langue demandée.
+    pub fn pages(&self, lang: &str) -> &[String] {
+        if lang.starts_with("fr") {
+            &self.fr
+        } else {
+            &self.en
+        }
+    }
+
+    /// Combien de pages, dans la langue demandée.
+    pub fn combien(&self, lang: &str) -> usize {
+        self.pages(lang).len()
+    }
+
+    /// Une page, bornée : un numéro trop grand rend la dernière plutôt
+    /// que rien. Changer de langue ne doit pas vider la fenêtre.
+    pub fn page(&self, lang: &str, rang: usize) -> &str {
+        let pages = self.pages(lang);
+        if pages.is_empty() {
+            return "";
+        }
+        pages[rang.min(pages.len() - 1)].as_str()
+    }
+
+    /// LA THÉORIE ENTIÈRE, pages recollées par une ligne vide.
+    ///
+    /// Ce que lisent les contrôles qui regardent le texte et non sa
+    /// mise en page : cite-t-il une fiche, porte-t-il un nombre,
+    /// recopie-t-il sa consigne. Aucun d'eux ne s'intéresse à l'endroit
+    /// où l'on tourne la page.
+    pub fn entier(&self, lang: &str) -> String {
+        self.pages(lang).join("\n\n")
+    }
+
+    /// Y a-t-il quelque chose à lire, dans les deux langues ?
+    pub fn vide(&self) -> bool {
+        self.fr.iter().all(|p| p.trim().is_empty()) || self.en.iter().all(|p| p.trim().is_empty())
+    }
+}
+
 /// Le palier d'un exercice.
 ///
 /// Quatre, et nommés par ce qu'on y fait plutôt que par un chiffre : un
@@ -217,7 +298,12 @@ pub struct Exercise {
     /// facultative dans le format : une série tierce peut ne pas en
     /// avoir, et refuser de la charger pour cela serait fermer la porte
     /// à ce que le format est censé ouvrir.
-    pub theorie: Option<Text>,
+    ///
+    /// ELLE SE LIT EN PAGES, et c'est ce qui lui permet d'être
+    /// complète. Voir [`Theorie`] : la fenêtre en montre une à la fois,
+    /// et le plafond de lecture — ce qui tient sous les yeux sans
+    /// défiler — porte sur la PAGE, non sur la théorie entière.
+    pub theorie: Option<Theorie>,
     /// La question d'un exercice de LECTURE, et sa réponse.
     ///
     /// `None` pour les cent huit exercices d'écriture et les sept
@@ -313,9 +399,9 @@ mod tests {
     #[test]
     fn every_builtin_exercise_is_complete_and_stops() {
         let pack = builtin_pack();
-        // Un parcours, pas une poignée : cent cinquante et une étapes,
+        // Un parcours, pas une poignée : cent quatre-vingt-un étapes,
         // et chacune s'appuie sur les précédentes.
-        assert_eq!(pack.exercises.len(), 151);
+        assert_eq!(pack.exercises.len(), 181);
         for exercise in &pack.exercises {
             assert!(!exercise.id.is_empty());
             assert!(!exercise.title.fr.is_empty() && !exercise.title.en.is_empty());
@@ -483,7 +569,7 @@ mod theorie_tests {
         let mut sans: Vec<&str> = Vec::new();
         for exercice in &pack.exercises {
             match &exercice.theorie {
-                Some(t) if !t.fr.trim().is_empty() && !t.en.trim().is_empty() => {}
+                Some(t) if !t.vide() => {}
                 _ => sans.push(&exercice.id),
             }
         }
@@ -513,9 +599,10 @@ mod theorie_tests {
                 continue;
             };
             for (langue, th, desc) in [
-                ("fr", théorie.fr.as_str(), exercice.description.fr.as_str()),
-                ("en", théorie.en.as_str(), exercice.description.en.as_str()),
+                ("fr", théorie.entier("fr"), exercice.description.fr.as_str()),
+                ("en", théorie.entier("en"), exercice.description.en.as_str()),
             ] {
+                let th = th.as_str();
                 let mots_consigne: std::collections::BTreeSet<String> = desc
                     .split_whitespace()
                     .map(|m| m.to_lowercase())
@@ -568,8 +655,8 @@ mod theorie_tests {
             let Some(théorie) = &exercice.theorie else {
                 continue;
             };
-            for (langue, texte) in [("fr", théorie.fr.as_str()), ("en", théorie.en.as_str())] {
-                let mène = mots_cités(texte)
+            for (langue, texte) in [("fr", théorie.entier("fr")), ("en", théorie.entier("en"))] {
+                let mène = mots_cités(&texte)
                     .iter()
                     .any(|mot| namsdec_doc::lookup(mot).is_some());
                 if !mène {
@@ -594,14 +681,29 @@ mod theorie_tests {
     #[test]
     fn deux_exercices_nont_jamais_la_meme_theorie() {
         let pack = pack();
-        let mut vues: std::collections::BTreeMap<&str, &str> = Default::default();
+        let mut vues: std::collections::BTreeMap<String, &str> = Default::default();
         let mut doublons: Vec<String> = Vec::new();
         for exercice in &pack.exercises {
             let Some(théorie) = &exercice.theorie else {
                 continue;
             };
-            if let Some(premier) = vues.insert(théorie.fr.as_str(), &exercice.id) {
-                doublons.push(format!("{} et {}", premier, exercice.id));
+            // PAGE PAR PAGE, et non sur le texte entier : une page
+            // recopiée d'une étape à l'autre est exactement le
+            // copier-coller que ce contrôle cherche, et deux théories
+            // qui ne partagent qu'une page se ressembleraient assez
+            // pour qu'on s'en aperçoive en lisant.
+            for (rang, page) in théorie.fr.iter().enumerate() {
+                if page.trim().is_empty() {
+                    continue;
+                }
+                if let Some(premier) = vues.insert(page.clone(), &exercice.id) {
+                    doublons.push(format!(
+                        "{} et {} (page {})",
+                        premier,
+                        exercice.id,
+                        rang + 1
+                    ));
+                }
             }
         }
         assert!(
@@ -648,6 +750,23 @@ mod theorie_tests {
     /// avec de l'air entre eux. Un bloc de huit cents caractères d'un
     /// seul tenant est un mur, quelle que soit sa qualité. Les textes
     /// livrés en comptent de cinq à neuf.
+    ///
+    /// **CE QUE LES PAGES ONT CHANGÉ — 28 novembre 2026.** Le plafond
+    /// portait sur la théorie entière, et il la bornait donc à ce
+    /// qu'une fenêtre montre d'un coup. Demande de Fred : « fais une
+    /// théorie par étapes, il faut qu'elle soit plus complète, exemple
+    /// décomposition d'un registre 64 bits en 32 16 8 4 ». C'est le
+    /// bon exemple : la structure d'un registre demande quatre idées —
+    /// les tranches, les deux familles de noms, la règle d'écriture,
+    /// ce qui n'existe pas — et aucune ne tient en deux phrases.
+    ///
+    /// Les bornes portent donc maintenant sur LA PAGE, puisque c'est
+    /// la page qu'on lit d'un trait, et la théorie entière n'a plus
+    /// d'autre plafond que le bon sens. Le plancher d'une page est
+    /// plus bas que l'ancien — une idée se pose en six cents
+    /// caractères —, mais le plancher de la théorie ENTIÈRE, lui, ne
+    /// bouge pas : une mécanique mentionnée reste une mécanique
+    /// mentionnée, qu'elle tienne en une page ou en cinq.
     #[test]
     fn une_theorie_s_explique_et_se_lit_d_un_trait() {
         let pack = pack();
@@ -656,24 +775,54 @@ mod theorie_tests {
             let Some(théorie) = &exercice.theorie else {
                 continue;
             };
-            for (langue, texte) in [("fr", théorie.fr.as_str()), ("en", théorie.en.as_str())] {
-                let n = texte.chars().count();
-                if !(1200..=2400).contains(&n) {
-                    hors_bornes.push(format!("{} ({langue}) : {n} caractères", exercice.id));
-                }
-                // Au moins deux paragraphes : un seul bloc est un mur.
-                if texte.split("\n\n").filter(|p| !p.trim().is_empty()).count() < 2 {
+            for langue in ["fr", "en"] {
+                // LA THÉORIE ENTIÈRE : un plancher, pas de plafond.
+                let entier = théorie.entier(langue).chars().count();
+                if entier < 1200 {
                     hors_bornes.push(format!(
-                        "{} ({langue}) : un seul paragraphe — une idée par paragraphe",
+                        "{} ({langue}) : {entier} caractères en tout — une mécanique \
+                         mentionnée plutôt qu'expliquée",
                         exercice.id
                     ));
                 }
+                // CHAQUE PAGE : ce qu'on lit d'un trait.
+                for (rang, page) in théorie.pages(langue).iter().enumerate() {
+                    let n = page.chars().count();
+                    if !(600..=2400).contains(&n) {
+                        hors_bornes.push(format!(
+                            "{} ({langue}), page {} : {n} caractères",
+                            exercice.id,
+                            rang + 1
+                        ));
+                    }
+                    // Au moins deux paragraphes : un seul bloc est un mur.
+                    if page.split("\n\n").filter(|p| !p.trim().is_empty()).count() < 2 {
+                        hors_bornes.push(format!(
+                            "{} ({langue}), page {} : un seul paragraphe — une idée \
+                             par paragraphe",
+                            exercice.id,
+                            rang + 1
+                        ));
+                    }
+                }
+            }
+            // LES DEUX LANGUES TOURNENT ENSEMBLE : le numéro de page
+            // est partagé, et passer au français sur la page trois
+            // d'un texte anglais qui n'en a que deux ne mènerait nulle
+            // part.
+            if théorie.fr.len() != théorie.en.len() {
+                hors_bornes.push(format!(
+                    "{} : {} page(s) en français, {} en anglais",
+                    exercice.id,
+                    théorie.fr.len(),
+                    théorie.en.len()
+                ));
             }
         }
         assert!(
             hors_bornes.is_empty(),
-            "des théories ne se lisent pas d'un trait (1200 à 2400 caractères, \
-             au moins deux paragraphes) :\n  {}",
+            "des théories ne se lisent pas d'un trait (une page de 600 à 2400 \
+             caractères, au moins deux paragraphes, 1200 au total) :\n  {}",
             hors_bornes.join("\n  ")
         );
     }
@@ -713,9 +862,16 @@ mod theorie_tests {
             let Some(théorie) = &exercice.theorie else {
                 continue;
             };
-            for (langue, texte) in [("fr", théorie.fr.as_str()), ("en", théorie.en.as_str())] {
-                if !texte.chars().any(|c| c.is_ascii_digit()) {
-                    sans_exemple.push(format!("{} ({langue})", exercice.id));
+            for langue in ["fr", "en"] {
+                // CHAQUE PAGE, et non la théorie entière : une page
+                // porte une idée, et une idée sans nombre est une
+                // règle qu'on ne peut pas refaire. Un exemple chiffré
+                // en page une ne sauve pas la page quatre, qu'on lit
+                // dix secondes plus tard.
+                for (rang, page) in théorie.pages(langue).iter().enumerate() {
+                    if !page.chars().any(|c| c.is_ascii_digit()) {
+                        sans_exemple.push(format!("{} ({langue}), page {}", exercice.id, rang + 1));
+                    }
                 }
             }
         }

@@ -48,6 +48,18 @@
 //! lui-même. Elle cite entre accents graves les mots qui ont une fiche,
 //! et l'interface en fait des renvois.
 //!
+//! Elle **se lit en pages** : une chaîne fait une page, une liste de
+//! chaînes fait autant de pages qu'on tourne dans la fenêtre. C'est ce
+//! qui lui permet d'être complète sans demander de défiler — chaque
+//! page tient sous les yeux, et la théorie entière n'a plus de limite.
+//!
+//! ```json
+//! "theorie": {
+//!   "fr": ["Un registre tient 64 bits…", "Les quatre largeurs…"],
+//!   "en": ["A register holds 64 bits…", "The four widths…"]
+//! }
+//! ```
+//!
 //! `par` est le budget : le nombre d'instructions exécutées qu'il faut
 //! tenir. Facultatif lui aussi — il n'a de sens qu'avec un but.
 //!
@@ -81,7 +93,7 @@ use std::path::Path;
 use serde::Deserialize;
 use thiserror::Error;
 
-use crate::{Exercise, Level, Pack, Question, Text};
+use crate::{Exercise, Level, Pack, Question, Text, Theorie};
 
 /// `Display` en anglais, comme les autres erreurs des crates métier : la
 /// traduction se fait dans l'interface.
@@ -114,6 +126,57 @@ impl From<TextField> for Text {
         match field {
             TextField::Same(text) => Text::same(&text),
             TextField::PerLanguage { fr, en } => Text { fr, en },
+        }
+    }
+}
+
+/// Les pages d'une théorie, telles qu'on les écrit : une chaîne pour
+/// une page, une liste pour plusieurs.
+///
+/// Les deux formes coexistent parce que les deux sont justes. Une
+/// mécanique d'une idée tient en une page et n'a pas à être mise dans
+/// une liste d'un élément ; la structure d'un registre en demande
+/// quatre. Et une série écrite avant que les pages existent se lit sans
+/// rien changer.
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum PagesField {
+    Une(String),
+    Plusieurs(Vec<String>),
+}
+
+impl PagesField {
+    fn pages(self) -> Vec<String> {
+        match self {
+            PagesField::Une(texte) => vec![texte],
+            PagesField::Plusieurs(pages) => pages,
+        }
+    }
+}
+
+/// Une théorie du fichier : des pages, les mêmes dans les deux langues
+/// ou une suite par langue.
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum TheorieField {
+    Same(PagesField),
+    PerLanguage { fr: PagesField, en: PagesField },
+}
+
+impl From<TheorieField> for Theorie {
+    fn from(field: TheorieField) -> Self {
+        match field {
+            TheorieField::Same(pages) => {
+                let pages = pages.pages();
+                Theorie {
+                    fr: pages.clone(),
+                    en: pages,
+                }
+            }
+            TheorieField::PerLanguage { fr, en } => Theorie {
+                fr: fr.pages(),
+                en: en.pages(),
+            },
         }
     }
 }
@@ -153,8 +216,10 @@ struct ExerciseFile {
     hint: Option<TextField>,
     /// La théorie : ce qu'il faut avoir compris avant de s'y mettre.
     /// Facultative dans le format, obligatoire dans la série livrée.
+    /// Une chaîne fait une page, une liste de chaînes fait des pages
+    /// qu'on tourne.
     #[serde(default)]
-    theorie: Option<TextField>,
+    theorie: Option<TheorieField>,
     /// La question d'un exercice de lecture. Facultative.
     #[serde(default)]
     question: Option<TextField>,

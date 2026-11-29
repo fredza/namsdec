@@ -6,8 +6,8 @@ retiré — reste dans `AMELIORATIONS.txt`, qui ne bouge pas de rôle : une
 seule source pour le raisonnement, une seule pour l'état. Les renvois
 `(A 4.14)` pointent vers l'entrée correspondante de ce fichier-là.
 
-Tenue à jour au fil des séances. Dernière mise à jour : **28 novembre
-2026**, version 1.0.3-beta.1.
+Tenue à jour au fil des séances. Dernière mise à jour : **29 novembre
+2026**, version 1.0.4-beta.1.
 
 - `[x]` fait et vérifié — un contrôle le retient
 - `[~]` commencé, le reste est écrit sous l'entrée
@@ -4878,6 +4878,262 @@ le code binaire et le pseudo-code. Un seul module neuf les réunit.
       caractères, et `la_scene_de_la_theorie_porte_la_plus_longue`, qui
       a signalé que la plus longue n'était plus « Les quatre
       indicateurs » mais « Seize registres, quatre largeurs ».
+- [x] **Version 1.0.4-beta.1** (29 novembre 2026) — demandée, après la
+      fermeture de la règle de prévision sur les quatre paliers. Elle
+      emporte tout ce qui a été écrit depuis la publication de la
+      1.0.3-beta.1 : les paliers Découverte, Pratique, Structures et
+      Maîtrise passés à la même mesure, la théorie qui se lit en pages,
+      et les quarante-cinq fiches qui en ont trois ou plus.
+
+      Au passage, quatre blocs du journal remis à leur place : ils
+      étaient écrits sous 1.0.3-beta.1, **alors que ce binaire-là est
+      parti avant qu'ils existent**. C'est la même correction qu'à la
+      1.0.2-beta.1, et pour la même raison.
+
+      RESTE AVANT PUBLICATION : la somme SHA-256 que le site annonce
+      est encore celle de la 1.0.3-beta.1. Elle se met à jour par
+      `python3 docs/maj-telechargement.py` une fois la publication
+      faite sur GitHub, comme pour les deux versions précédentes.
+
+- [x] **Le palier Maîtrise ferme la règle de prévision** (29 novembre
+      2026) — « vas y termine ».
+
+      TREIZE NOTIONS, dont huit flottantes : `lea`, `addsd`, `paddd`,
+      `rol`, `andpd`, `andnpd`, `orpd`, `movhlps`, `cvtsd2si`,
+      `cvttsd2si`, `neg`, `int3`, `setg`. Dix étapes de lecture les
+      couvrent, chacune posée juste après la sienne. Le palier passe de
+      28 à 38 étapes, le parcours de 171 à **181**.
+
+      `lea` mérite sa phrase : le relevé le donnait enseigné par
+      « Demander de la mémoire », au rang 148. C'est exact et c'est
+      instructif — `lea` est lu dans des dizaines de programmes bien
+      avant, mais la première fois qu'une étape demande de l'ÉCRIRE,
+      c'est là. Le relevé mesure ce que le parcours fait faire, pas ce
+      qu'il montre.
+
+      Ce qu'elles font prévoir : `lea` contre `mov`, à un crochet près ;
+      l'unité de dernière place entre 0.1 + 0.2 et 0.3 ; la retenue qui
+      ne traverse pas d'une case vectorielle à l'autre ; quatre crans de
+      `rol` pour un chiffre hexadécimal ; le N d'`andnpd`, qui porte sur
+      le PREMIER opérande ; la moitié qui descend avec `movhlps` ;
+      −3,5 arrondi au pair, donc −4 ; le nombre qu'on ne peut pas nier ;
+      trois `int3` et trois signaux ; et `setg` contre `seta` sur les
+      mêmes octets.
+
+      `chaque_notion_des_trois_premiers_paliers_a_son_etape_de_prevision`
+      est devenu `chaque_notion_du_parcours_a_son_etape_de_prevision`,
+      plancher porté de 45 à 58 notions tenues. **Il n'y a plus de dette
+      écrite dans son commentaire.**
+
+      ET NEUF THÉORIES DU PALIER SE LISENT EN PAGES : la sortie,
+      l'entrée, le tas, les flottants, le calcul vectoriel, le
+      débordement, les permissions, le canari, l'affichage décimal.
+      Trois pages chacune, dont une de matière neuve — les descripteurs
+      et la redirection, l'écriture partielle ; les deux tampons entre
+      le clavier et le programme ; `brk` contre `mmap` et les 128
+      kilo-octets qui les séparent ; les zéros signés, l'infini, et le
+      NaN qui n'est égal à rien, pas même à lui-même ; AVX, AVX-512 et
+      le choix fait par `cpuid` ; la chaîne de fragments qui a remplacé
+      le code injecté ; W xor X, et les trois signaux qui distinguent
+      trois refus ; la pile fantôme de CET ; et la taille démontrable
+      d'un tampon de conversion décimale.
+
+      Le parcours porte **274** pages de théorie par langue, sur 45
+      étapes — 18 en Découverte, 9 par palier ensuite.
+
+      RESTE : soixante-dix-sept étapes d'écriture tiennent encore en une
+      page. Ce n'est pas une dette au même titre — une mécanique d'une
+      seule idée n'a pas à être découpée —, et le prochain découpage se
+      décidera fiche par fiche, pas par palier.
+
+- [x] **Le palier Structures passe la même mesure** (29 novembre 2026,
+      au soir) — suite du même fil.
+
+      TROIS NOTIONS SANS PRÉVISION : `cmovl`, `xadd`, `repne`. Peu, et
+      c'est le second relevé qui compte : les **trois seules** étapes de
+      lecture du palier étaient ses **trois dernières**, ce qui est le
+      défaut du palier Pratique en pire. « Ce que la pile rend d'abord »
+      venait trente-quatre étapes après « La pile » ; « Par où entrent
+      les arguments », vingt-neuf après « Ce qu'une fonction a le droit
+      d'abîmer ». Une prévision qui arrive une demi-heure plus tard ne
+      prévoit plus, elle révise.
+
+      Les trois sont remontées auprès de leur notion, et **dix étapes
+      de lecture** ont été ajoutées. Le palier passe de 36 à 46 étapes,
+      le parcours de 161 à **171**.
+
+      Ce qu'elles font prévoir : le pas d'un tableau d'enregistrements
+      — la taille entière et non celle d'un champ, l'erreur qui lit de
+      vraies valeurs dans les mauvais champs ; les indicateurs qu'un
+      `inc` anodin écrase entre un `cmp` et un `cmovl` ; ce qui se
+      calcule en remontant d'une récursion, et dans l'ordre inverse des
+      appels ; les DEUX opérandes que `xadd` écrit ; le repère `rbp`
+      qui ne bouge pas quand `rsp` bouge ; ce que `repne scasb` laisse
+      dans RCX, et le décalage d'un qui en découle ; la table d'un
+      appel indirect et son indice qui part de zéro ; les huit octets
+      que `and rsp, -16` avale et qu'aucun `pop` ne rend ; le nombre de
+      tours d'une dichotomie, qui n'a pas de cas facile — trois tours
+      pour atteindre le PREMIER élément ; et le maillon qu'une liste
+      chaînée ne visite jamais.
+
+      La dixième est venue du contrôle lui-même, et elle dit quelque
+      chose du parcours : la première étape qui fait **écrire** un
+      `call` est celle du pointeur de fonction, au rang 128 — partout
+      ailleurs, l'appel est déjà dans le sujet. Déplacer « Par où
+      entrent les arguments » auprès de la convention a donc découvert
+      `call` ; « L'appel qui ne dit pas où il va » le recouvre.
+
+      `chaque_notion_des_deux_premiers_paliers_a_son_etape_de_prevision`
+      est devenu
+      `chaque_notion_des_trois_premiers_paliers_a_son_etape_de_prevision`.
+
+      ET NEUF THÉORIES DU PALIER SE LISENT EN PAGES : les chaînes et
+      leur octet nul, le préprocesseur, les enregistrements, les
+      aiguillages, la pile, l'appel, la convention, la récursion, le
+      cadre de pile. Trois pages chacune, dont une de matière neuve —
+      l'UTF-8 et ce qu'une boucle compte vraiment, les étiquettes d'une
+      macro et le `%%` qui les rend uniques, le remplissage d'une
+      structure et l'ordre des champs qui change sa taille, la table
+      d'écarts de quatre octets d'un `switch` compilé, la zone rouge de
+      128 octets et l'`argc` que le système a déjà posé, les trois
+      encodages d'un `call`, la convention de Windows et celle du
+      noyau, la réserve d'adresses de retour du processeur, et la
+      chaîne des `rbp` sauvés qu'un débogueur remonte. Le parcours
+      porte **246** pages de théorie par langue.
+
+      RESTE : vingt étapes d'écriture du palier Pratique et vingt-quatre
+      du palier Structures tiennent encore en une page, et le palier
+      Maîtrise garde treize notions sans prévision — dont huit sont les
+      instructions flottantes de SSE.
+
+- [x] **Le palier Pratique passe la même mesure que le premier**
+      (29 novembre 2026) — demandé après la revue de la veille :
+      « vas-y, le 2 puis le palier Pratique ».
+
+      D'ABORD LES DEUX TROUS QUI DÉVERSAIENT. Le relevé en avait trouvé
+      deux sur cent cinquante-deux étapes : « Copier des zones qui se
+      chevauchent » demandait `std`, `rep` et `cld` d'un coup, et
+      « Choisir entre deux flottants » demandait `andpd`, `andnpd` et
+      `orpd`.
+
+      La première venait juste AVANT « Remplir une zone d'un seul
+      coup », qui introduit `rep` toute seule : les deux ont été
+      échangées — remplir, puis déplacer —, et le trou ne demande plus
+      que le sens de parcours. La seconde a reçu une étape devant elle,
+      **« La valeur absolue, en un masque »** : `andpd` seule, sur
+      l'idiome qu'un compilateur produit pour `fabs` — un flottant
+      porte son signe dans un seul bit, et l'effacer suffit.
+
+      `aucun_trou_ne_demande_trois_instructions_neuves_a_la_fois` tient
+      la règle pour tout le parcours. La borne est à deux et non à une :
+      des mnémoniques vont par paire pour un seul geste — `add` et
+      `sub`, `test` et `jz`, `std` et `cld` —, et les séparer ferait
+      deux étapes qui ne disent rien l'une sans l'autre.
+
+      PUIS LE PALIER, en entier. Quinze notions s'y écrivaient sans
+      qu'aucune étape ne les fasse jamais prévoir : `and`, `div`, `mul`,
+      `movzx`, `jb`, `jbe`, `je`, `jne`, `rep`, `cld`, `std`, `bsf`,
+      `bsr`, `adc`, `sete`. Et les quatre lectures qu'il avait étaient
+      toutes rangées À LA FIN, loin de ce qu'elles éprouvent —
+      « Multiplier sans multiplier » venait vingt-neuf étapes après les
+      décalages.
+
+      Neuf étapes de prévision ajoutées, les quatre anciennes
+      déplacées auprès de leur notion, et la cinquième — « Ce que
+      l'appel système rend » — montée au palier Maîtrise, où le
+      `syscall` s'enseigne : elle faisait prévoir ce que rien n'avait
+      montré. Le palier passe de 33 à 41 étapes, le parcours de 152 à
+      **161**.
+
+      Ce qu'elles font prévoir : la paire RDX:RAX lue dans les deux
+      sens par `mul` puis `div` ; l'octet lu qui laisse sept octets
+      intacts ; `jb` contre `jbe` au bord exact d'un tableau ; la
+      première occurrence et non la dernière, avec la sentinelle −1 ;
+      le sens de parcours qui sauve un décalage qui se chevauche ; le
+      RANG que rendent `bsf` et `bsr`, et leur destination indéfinie sur
+      zéro ; la retenue que `adc` fait remonter ; les quatre octets
+      d'une signature ELF lus à l'envers par petit-boutisme.
+
+      `au_palier_decouverte_chaque_notion_a_son_etape_de_prevision` est
+      devenu `chaque_notion_des_deux_premiers_paliers_a_son_etape_de_prevision`.
+      Les deux paliers suivants gardent quinze notions sans prévision —
+      trois en Structures, douze en Maîtrise : c'est une dette écrite
+      dans le contrôle lui-même, avec sa raison.
+
+      ET NEUF THÉORIES DU PALIER SE LISENT EN PAGES, le bloc que le
+      débutant traverse en arrivant : la mémoire et ses crochets, les
+      quatre largeurs de lecture, le boutisme, les données déclarées,
+      les tableaux, le calcul d'adresse, les décalages, la
+      multiplication, la division. Chacune en trois pages, avec une
+      page de matière neuve — le pointeur qui n'a pas de forme, les
+      noms `byte`/`word`/`dword` hérités des seize bits, la querelle de
+      Swift, `.data` contre `.bss` contre `.rodata`, l'indice qui part
+      de zéro parce qu'il compte un écart, `lea` relatif à RIP, les
+      indicateurs d'un décalage, la division par dix remplacée par
+      `0xCCCCCCCCCCCCCCCD`, et `SIGFPE`. Le parcours porte 218 pages de
+      théorie par langue.
+
+      RESTE : vingt étapes d'écriture du palier tiennent encore en une
+      page, et les paliers Structures et Maîtrise n'en ont aucune.
+
+- [x] **La théorie se lit en pages, et elle peut enfin être complète**
+      (28 novembre 2026) — demande de Fred : « fais une théorie par
+      étapes, il faut qu'elle soit plus complète, exemple décomposition
+      d'un registre 64 bits en 32 16 8 4 ».
+
+      CE QUI LA BORNAIT, ET QUI N'ÉTAIT PAS UN GOÛT. La fiche se lit
+      d'un trait — `aucune_theorie_ne_demande_de_defiler` refuse qu'elle
+      demande de défiler à 1280×800 —, ce qui plafonne un texte d'un
+      seul tenant à deux mille caractères. Assez pour énoncer une
+      mécanique, trop court pour l'enseigner : les quatre tranches d'un
+      registre, les deux familles de noms, la règle d'écriture et ce qui
+      n'existe pas font quatre idées, et aucune ne tient en deux
+      phrases. Rallonger était donc impossible, et c'est pourquoi la
+      réponse n'est pas du texte en plus mais une FORME en plus.
+
+      LE CHAMP `theorie` PORTE MAINTENANT DES PAGES. Une chaîne fait une
+      page, une liste de chaînes en fait plusieurs — une série écrite
+      avant se lit sans rien changer. Côté interface, deux flèches et le
+      compte (« Page 3 sur 5 ») en bas de la fiche, les flèches du
+      clavier qui font la même chose, et la page qui repart à un quand
+      on change d'étape ou qu'on rouvre la fiche.
+
+      DIX-HUIT ÉTAPES DU PALIER DÉCOUVERTE sont complétées : le
+      programme et sa charpente, RIP, `mov`, le bit et l'octet, le
+      quartet, les trois écritures, les registres, les largeurs, la mise
+      à zéro, l'addition, la multiplication, le saut, ZF, la boucle,
+      `loop`, la comparaison, les quatre indicateurs, le signe. « Seize
+      registres, quatre largeurs » passe de 2 015 à **5 303 caractères**
+      en cinq pages, dont une entière sur l'absence de tranche de quatre
+      bits — la question exacte que posait la demande. Le parcours porte
+      190 pages de théorie par langue.
+
+      ET LA FICHE NE SAUTE PAS. Une fenêtre prend la taille de son
+      contenu : mesuré, les cinq pages des largeurs la faisaient passer
+      de 396 à 426 pixels, et les deux flèches — qui sont en bas —
+      montaient et descendaient sous le pointeur. La zone de lecture
+      reçoit donc la hauteur de la PLUS HAUTE page, mesurée en les
+      dessinant toutes dans un `Ui` invisible, à la largeur de la zone
+      et non à celle de la fenêtre (seize pixels d'écart donnaient une
+      ligne de moins, et la fiche sautait encore). Tenu par
+      `la_fiche_de_theorie_garde_la_meme_hauteur_d_une_page_a_l_autre`,
+      qui a trouvé le défaut avant qu'il soit corrigé.
+
+      LES CONTRÔLES SUIVENT LE DÉCOUPAGE : les bornes de lecture portent
+      sur la PAGE (600 à 2400 caractères, deux paragraphes au moins) et
+      le plancher de 1 200 sur la théorie entière ; l'exemple chiffré
+      est exigé **par page**, puisqu'une page porte une idée ; deux
+      étapes ne partagent jamais une page ; les deux langues ont le même
+      nombre de pages ; et le relevé anti-défilement rend désormais
+      chaque page des deux langues — 380 rendus au lieu de 276. Le banc
+      a une scène de plus, « théorie en pages », parce que la première
+      ne montre plus ce qui a changé.
+
+      Deux textes anciens sont tombés en chemin, tous deux attrapés par
+      des contrôles qui existaient déjà : « `0xF000` » écrit deux fois
+      sur la même ligne dans la théorie de « Un chiffre sur quatre », et
+      « qui est dans » répété dans la page neuve des largeurs.
+
 - [x] **Chaque notion du palier Découverte a son étape de prévision**
       (28 novembre 2026) — retour de Fred : « je trouve que la théorie
       et les exercices ne sont pas assez complets pour un débutant ».

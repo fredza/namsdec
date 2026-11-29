@@ -1389,6 +1389,15 @@ struct NamsdecApp {
     /// et cela ne marchait pas : dépliée elle poussait le but sous le
     /// pli, repliée elle ne s'ouvrait jamais.
     show_theorie: bool,
+    /// LA PAGE DE THÉORIE QU'ON LIT.
+    ///
+    /// Une théorie complète se lit en pages — voir
+    /// [`namsdec_exercises::Theorie`] —, et celle-ci est la page
+    /// courante. État de séance, comme la fenêtre elle-même : rouvrir
+    /// une fiche la reprend au début, parce qu'on la rouvre pour la
+    /// relire, et non pour retrouver où l'on en était. Changer
+    /// d'exercice la remet à zéro pour la même raison.
+    theorie_page: usize,
     /// La fenêtre d'analyse du binaire — les modules de rétro-ingénierie
     /// dans une fenêtre à eux, où ils ont la place de tout dire.
     show_analysis: bool,
@@ -2269,7 +2278,7 @@ impl PreferencesTab {
 /// garde.
 const DEFAULT_SOURCE: &str = "\
 ; Bienvenue dans namsdec. Assemblez (Ctrl+Maj+B), puis avancez pas à pas.
-; Un parcours de cent cinquante et un exercices vous attend : bouton « Exercices… ».
+; Un parcours de cent quatre-vingt-un exercices vous attend : bouton « Exercices… ».
 
 global _start
 
@@ -2553,6 +2562,7 @@ impl Default for NamsdecApp {
             calc_reprendre_clavier: false,
             show_help: false,
             show_theorie: false,
+            theorie_page: 0,
             show_analysis: false,
             show_vectors: false,
             show_breakpoints: false,
@@ -3714,18 +3724,45 @@ fn zone_de_lecture<R>(
     après: f32,
     contenu: impl FnOnce(&mut egui::Ui) -> R,
 ) -> R {
+    zone_de_lecture_haute(ui, id, place, après, None, contenu)
+}
+
+/// La même, avec une hauteur IMPOSÉE.
+///
+/// Sert aux fiches qui se lisent en pages. Sans elle, la zone se
+/// rétracte sur le contenu de la page qu'on regarde, la fenêtre suit,
+/// et les flèches qui tournent les pages montent et descendent sous le
+/// pointeur — on clique « Suivante », la fenêtre raccourcit, et le
+/// second clic tombe à côté.
+///
+/// La hauteur n'est pas écrite à la main : c'est celle de la page la
+/// plus haute de la fiche, mesurée en la dessinant dans le vide. Et
+/// elle reste bornée par la place disponible, comme l'autre : une fiche
+/// ne sort pas de l'écran sous prétexte qu'une de ses pages est longue.
+fn zone_de_lecture_haute<R>(
+    ui: &mut egui::Ui,
+    id: &'static str,
+    place: f32,
+    après: f32,
+    imposée: Option<f32>,
+    contenu: impl FnOnce(&mut egui::Ui) -> R,
+) -> R {
+    let plafond = hauteur_de_fiche(ui, place, après);
+    let hauteur = imposée.map(|h| h.min(plafond)).unwrap_or(plafond);
     egui::ScrollArea::vertical()
         .id_salt(id)
         .scroll_source(egui::scroll_area::ScrollSource {
             drag: egui::scroll_area::DragScroll::Always,
             ..Default::default()
         })
-        .max_height(hauteur_de_fiche(ui, place, après))
+        .max_height(hauteur)
         // La largeur ne se rétracte pas — une fiche qui se serrerait sur
         // son plus long paragraphe changerait de largeur à chaque
         // exercice —, la hauteur si : une fiche courte ne doit pas
-        // laisser deux cents pixels de vide avant son bouton.
-        .auto_shrink([false, true])
+        // laisser deux cents pixels de vide avant son bouton. Sauf
+        // quand une hauteur est imposée : elle l'est justement pour que
+        // la zone ne bouge plus.
+        .auto_shrink([false, imposée.is_none()])
         .show(ui, |ui| {
             ui.style_mut().interaction.selectable_labels = false;
             contenu(ui)

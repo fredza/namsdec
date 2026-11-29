@@ -355,7 +355,7 @@ demande explicite, et écrit la commande complète avant de la lancer.
 ## Le guide
 
 Un **guide de l'utilisateur en PDF** accompagne chaque version :
-[`docs/guide-namsdec-1.0.3-beta.1.pdf`](docs/guide-namsdec-1.0.3-beta.1.pdf)
+[`docs/guide-namsdec-1.0.4-beta.1.pdf`](docs/guide-namsdec-1.0.4-beta.1.pdf)
 — installation, prise en main, chaque panneau, l'exécution pas à pas, la
 mémoire, le manuel, le déroulement, le parcours, la rétro-ingénierie, les
 raccourcis et les limites connues.
@@ -470,7 +470,7 @@ réglage est gardé.
 
 ### Les exercices
 
-**Chacun des cent cinquante et un porte sa fiche de théorie.** Ni la consigne,
+**Chacun des cent quatre-vingt-un porte sa fiche de théorie.** Ni la consigne,
 ni l'indice : la consigne dit ce qu'on demande, l'indice dit où chercher
 quand on bloque, et la théorie dit la mécanique sur laquelle l'exercice
 repose — ce qu'est une boucle quand le processeur n'en a pas, pourquoi
@@ -478,14 +478,33 @@ repose — ce qu'est une boucle quand le processeur n'en a pas, pourquoi
 n'est pas obligée de garantir. On la lit avant d'essayer, et elle
 resservira à dix autres étapes.
 
+**Elle se lit en pages.** Une fenêtre montre ce qui tient sous les
+yeux — environ deux mille caractères, mesurés : au-delà, elle se met à
+défiler, et un texte qu'on lit AVANT de commencer ne doit pas demander
+de chercher la suite. C'était donc le plafond de ce qu'une théorie
+pouvait dire, et il était trop bas : la structure d'un registre, ses
+quatre largeurs, les deux familles de noms, la règle d'écriture et ce
+qui n'existe pas ne tiennent pas dans une fenêtre. Le texte se découpe
+maintenant en pages qu'on tourne — deux flèches et le compte en bas de
+la fiche —, chacune tenant d'un trait, et la théorie entière n'a plus
+de limite. **Dix-huit étapes du palier Découverte** en ont trois à
+cinq ; « Seize registres, quatre largeurs » est passée de 2 015 à
+5 303 caractères. **Neuf du palier Pratique et neuf du palier
+Structures** en ont trois, et **neuf du palier Maîtrise** aussi : le
+parcours porte 274 pages de théorie par langue, réparties sur
+quarante-cinq étapes. Une série écrite par quelqu'un d'autre garde le
+format simple : une chaîne fait une page, une liste de chaînes en fait
+plusieurs.
+
 Elle cite entre accents graves les mots qui ont une fiche, et
 l'interface en fait des **renvois cliquables** — vers les instructions
 comme vers les notions, ce qui n'était pas le cas de l'énoncé. Rien
 n'est tenu à la main : un contrôle vérifie que chaque théorie, dans les
 deux langues, cite au moins une fiche qui existe vraiment, qu'elle ne
 recopie pas sa consigne, qu'aucune n'est écrite deux fois, qu'elle porte
-un **exemple chiffré**, et qu'elle tient dans les bornes de lecture de
-sa fenêtre.
+un **exemple chiffré par page**, et que chaque page tient dans les
+bornes de lecture de sa fenêtre — mesuré page par page, dans les deux
+langues, en les rendant à 1280×800.
 
 Elle est écrite **pour qui débute** : une idée par paragraphe, des
 phrases courtes, un exemple avec de vrais nombres, et le piège à la fin.
@@ -504,7 +523,7 @@ le pli (quatre contrôles l'ont dit), repliée pour cette raison elle ne
 s'ouvrait jamais. Une fenêtre règle les deux, et donne enfin la place
 qu'un texte pédagogique demande.
 
-Trente exercices demandent de **lire** plutôt que d'écrire : le programme
+Trente-neuf exercices demandent de **lire** plutôt que d'écrire : le programme
 est donné complet, une question est posée — « que vaut RAX à l'arrêt ? »
 —, et l'on répond avant d'exécuter. Le verdict ne donne pas la bonne
 réponse : elle s'obtient en exécutant, c'est-à-dire en faisant ce que
@@ -515,7 +534,7 @@ que la machine donne** : un contrôle assemble chacun de ces programmes,
 l'exécute et vérifie — une réponse écrite à la main dans un fichier JSON
 est une affirmation, passée à l'épreuve de l'émulateur c'est un fait.
 
-Cent treize des cent cinquante et un exercices portent un **but
+Cent quatorze des cent quatre-vingt-un exercices portent un **but
 vérifiable** (`rax == 0xf`) :
 le bandeau de l'état du processeur dit « atteint » ou « pas encore », au
 lieu de laisser vérifier à l'œil. Ce qui a été réussi une fois le reste :
@@ -533,7 +552,7 @@ n'atteint serait pire que de n'en pas donner. Une série installée peut en port
 aussi — champ `goal` du fichier JSON, et `question` + `answer` pour un
 exercice de lecture.
 
-Un parcours de cent cinquante et un exercices est livré avec le
+Un parcours de cent quatre-vingt-un exercices est livré avec le
 programme, rangé en quatre paliers de difficulté croissante :
 
 - **Découverte** (56) — **le programme d'abord** : les quatre lignes de
@@ -566,7 +585,7 @@ programme, rangé en quatre paliers de difficulté croissante :
   numération, une largeur de registre, ce que `cmp` n'écrit pas, ce que
   `loop` ne lit pas, l'octet unique qu'une `setcc` pose — rien de cela
   ne s'apprend en le recopiant, mais en répondant.
-- **Pratique** (33) — décalages, compte de bits, multiplication,
+- **Pratique** (41) — décalages, compte de bits, multiplication,
   division, mémoire, tailles d'opérande, ordre des octets, données
   déclarées, tableaux, matrices, recherche, calcul d'adresse, minimum et
   maximum, parité, occurrences, retournement sur place, bornage sans
@@ -576,10 +595,19 @@ programme, rangé en quatre paliers de difficulté croissante :
   alignement et trous d'une structure. Puis la **rétro-ingénierie**
   commence, avant même de lire du code : la signature d'un fichier,
   ce qu'un `strings` laisse voir, position dans le fichier contre
-  adresse en mémoire. Et trois exercices de **prévision** : multiplier
-  par un décalage, ce qu'une boucle a accumulé, lequel des quatre octets
-  `[rsi + rcx]` désigne.
-- **Structures** (36) — chaînes, instructions de chaîne, comparaison de
+  adresse en mémoire. **Douze** de ces étapes sont des exercices de
+  **prévision**, et le palier suit la même règle que le premier : chaque
+  notion qu'il fait écrire en a une, posée juste après l'étape qui
+  l'enseigne. Elles portent sur ce qui se trompe — la paire RDX:RAX lue
+  dans les deux sens, l'octet lu qui laisse sept octets intacts, `jb`
+  contre `jbe` au bord d'un tableau, la première occurrence et non la
+  dernière, le sens de parcours qui sauve un décalage qui se chevauche,
+  le rang rendu par `bsf` et `bsr`, la retenue qui remonte par `adc`, et
+  les quatre octets d'une signature lus à l'envers. **Neuf théories** du
+  palier — la mémoire, les tailles, le boutisme, les données, les
+  tableaux, le calcul d'adresse, les décalages, la multiplication et la
+  division — se lisent en trois pages chacune.
+- **Structures** (46) — chaînes, instructions de chaîne, comparaison de
   chaînes, texte vers nombre, macros, enregistrements et champs, table
   de saut, choix sans branchement, pile, appels, convention d'appel,
   récursion, Fibonacci, cadre de pile, tableau local, tri, `strlen` par
@@ -588,10 +616,22 @@ programme, rangé en quatre paliers de difficulté croissante :
   d'un mot, récursion terminale, tri par insertion, recherche binaire,
   liste chaînée, transposition. Côté **rétro-ingénierie** : la
   comparaison et le saut qui en dépend, dérouler un calcul plutôt
-  que l'exécuter, un aiguillage vu du désassemblage. Deux de
-  **prévision** : ce que la pile rend d'abord, et `ja` qui n'est pas
-  `jg`.
-- **Maîtrise** (26) — sortie, entrée, tas, flottants, SIMD, affichage
+  que l'exécuter, un aiguillage vu du désassemblage. **Treize** de
+  **prévision**, et le palier suit la règle des deux premiers : chaque
+  notion qu'il fait écrire en a une, placée juste après l'étape qui
+  l'enseigne. Le pas d'un tableau d'enregistrements — la taille entière
+  et non celle d'un champ —, les indicateurs qu'un `inc` anodin écrase
+  entre un `cmp` et un `cmovl`, ce qui se calcule en remontant d'une
+  récursion, les deux opérandes que `xadd` écrit, le repère `rbp` qui
+  ne bouge pas quand `rsp` bouge, ce que `repne scasb` laisse dans RCX,
+  la table d'un appel indirect et son indice qui part de zéro, les huit
+  octets que `and rsp, -16` avale, le nombre de tours d'une dichotomie
+  — il n'y a pas de cas facile —, et le maillon qu'une liste chaînée ne
+  visite jamais. **Neuf théories** du palier — les chaînes, le
+  préprocesseur, les enregistrements, les aiguillages, la pile,
+  l'appel, la convention, la récursion, le cadre de pile — se lisent en
+  trois pages chacune.
+- **Maîtrise** (38) — sortie, entrée, tas, flottants, SIMD, affichage
   décimal et hexadécimal, majuscules, débordement, protections,
   chiffrement XOR, somme de contrôle, canari posé à la main, choix
   vectoriel par masque, somme vectorielle, troncature contre arrondi,
@@ -599,6 +639,16 @@ programme, rangé en quatre paliers de difficulté croissante :
   **rétro-ingénierie** de ce qui ne veut pas être lu : chaînes
   cachées par XOR, garde `ptrace`, `int3` et son gestionnaire,
   entropie d'une zone, gadget ROP, et l'octet qui change tout.
+  **Douze** de **prévision**, qui ferment la règle pour le parcours
+  entier : une adresse ou ce qu'elle contient, un dixième plus deux
+  dixièmes, la retenue qui ne traverse pas d'une case vectorielle à
+  l'autre, quatre crans pour un chiffre hexadécimal, le N d'`andnpd`
+  qui porte sur le premier opérande, la moitié qui descend, moins
+  trois et demi arrondi au pair, le nombre qu'on ne peut pas nier,
+  trois octets et trois signaux, et « plus grand, mais pour qui ? ».
+  **Neuf théories** du palier — la sortie, l'entrée, le tas, les
+  flottants, le calcul vectoriel, le débordement, les permissions, le
+  canari, l'affichage décimal — se lisent en trois pages chacune.
 
 Activable dans Préférences ▸ Modules.
 

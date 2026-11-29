@@ -1344,6 +1344,15 @@ pub struct Strings {
     pub etabli_exercise_theory_sheets: &'static str,
     /// Ce qu'on dit en survolant ce repli : à quoi sert ce qu'il cache.
     pub etabli_exercise_theory_hint: &'static str,
+    /// LES PAGES D'UNE THÉORIE : le compte, et les deux flèches.
+    ///
+    /// Une théorie complète se lit en pages, chacune tenant sous les
+    /// yeux. Le compte est écrit en toutes lettres parce qu'il change
+    /// la façon de lire la première page : savoir qu'il en reste trois
+    /// évite de tout y chercher. `{n}` et `{total}` y sont remplacés.
+    pub etabli_exercise_theory_page: &'static str,
+    pub etabli_exercise_theory_prev: &'static str,
+    pub etabli_exercise_theory_next: &'static str,
     /// CE QUE LE VOLET DE LA MACHINE MONTRE, DIT EN MOTS.
     ///
     /// La pile portait déjà sa légende ; les registres et les
@@ -2506,6 +2515,9 @@ déclenchera jamais.",
     etabli_exercise_theory_for: "La théorie de :",
     etabli_exercise_theory_sheets: "Les mots en couleur ont leur propre fiche : un clic l'ouvre.",
     etabli_exercise_theory_hint: "Ce qu'il faut avoir compris avant de s'y mettre. Ce n'est pas la réponse : c'est la mécanique sur laquelle l'exercice repose, et elle resservira ailleurs.",
+    etabli_exercise_theory_page: "Page {n} sur {total}",
+    etabli_exercise_theory_prev: "‹ Précédente",
+    etabli_exercise_theory_next: "Suivante ›",
     etabli_cursor_line: "La ligne où est le curseur",
     etabli_cursor_sheet: "La fiche entière",
     etabli_cursor_hint: "Placez le curseur sur une instruction : cette bande dit ce \
@@ -3593,6 +3605,9 @@ other is there to compare — that is how gaps and clashes become visible.",
     etabli_exercise_theory_for: "The theory behind:",
     etabli_exercise_theory_sheets: "Coloured words have a sheet of their own: one click opens it.",
     etabli_exercise_theory_hint: "What you need to have understood before starting. This is not the answer: it is the machinery the exercise rests on, and it will serve again elsewhere.",
+    etabli_exercise_theory_page: "Page {n} of {total}",
+    etabli_exercise_theory_prev: "‹ Previous",
+    etabli_exercise_theory_next: "Next ›",
     etabli_cursor_line: "The line the cursor is on",
     etabli_cursor_sheet: "The whole sheet",
     etabli_cursor_hint: "Put the cursor on an instruction: this band says what it does.",

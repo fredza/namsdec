@@ -1753,6 +1753,10 @@ impl NamsdecApp {
         }
         if ouvrir_la_théorie {
             self.show_theorie = true;
+            // ON ROUVRE UNE FICHE POUR LA RELIRE, et non pour
+            // retrouver où l'on en était : elle repart de sa première
+            // page.
+            self.theorie_page = 0;
         }
         if montrer_la_solution {
             self.show_solution = true;

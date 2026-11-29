@@ -961,10 +961,23 @@ type Ouverture = (&'static str, &'static str, fn(&mut NamsdecApp));
 /// L'étape dont la scène « théorie » du banc ouvre la fiche.
 ///
 /// Nommée ici, et non écrite dans la scène, parce qu'un contrôle la
-/// relit : la scène doit porter la **plus longue** des théories livrées,
-/// sans quoi le banc mesure un texte court et ne dit rien du long. Voir
-/// `la_scene_de_la_theorie_porte_la_plus_longue`.
-pub(crate) const THEORIE_DU_BANC: &str = "largeurs_famille";
+/// relit : la scène doit porter la **plus longue PAGE** des théories
+/// livrées, sans quoi le banc mesure un texte court et ne dit rien du
+/// long. Voir `la_scene_de_la_theorie_porte_la_plus_longue`.
+///
+/// LA PAGE, depuis que les théories se lisent en pages : c'est une
+/// page que la fenêtre montre, et c'est donc une page qui peut la
+/// faire défiler. Une fiche de cinq pages courtes ne mesure rien.
+pub(crate) const THEORIE_DU_BANC: &str = "prevoir_quartet";
+
+/// L'étape dont la scène « théorie en pages » ouvre la fiche, et la
+/// page qu'elle montre.
+///
+/// Une seconde scène, parce que la première ne montre plus ce qui a
+/// changé : une théorie d'une seule page n'a ni flèches ni compte de
+/// pages. Celle-ci ouvre la plus longue des fiches en pages, à une page
+/// du milieu — là où les deux flèches sont vivantes.
+pub(crate) const THEORIE_EN_PAGES_DU_BANC: (&str, usize) = ("largeurs_famille", 2);
 
 /// Les fenêtres qu'un démarrage nu sait ouvrir.
 ///
@@ -1058,6 +1071,19 @@ fn fenêtres_ouvrables() -> Vec<Ouverture> {
             // `la_scene_de_la_theorie_porte_la_plus_longue`.
             app.load_exercise_now(&format!("namsdec/{THEORIE_DU_BANC}"));
             app.show_theorie = true;
+        }),
+        // LA MÊME FICHE, MAIS EN PAGES. Une théorie complète se lit en
+        // pages qu'on tourne, et cette rangée-là — deux flèches et le
+        // compte — n'existe pas sur la fiche d'au-dessus, qui n'en a
+        // qu'une. Deux scènes, donc, pour deux états de la même
+        // fenêtre.
+        ("théorie en pages", THEORIE_WINDOW, |app| {
+            app.exercises = true;
+            app.exercise_packs = vec![builtin_pack()];
+            let (étape, page) = THEORIE_EN_PAGES_DU_BANC;
+            app.load_exercise_now(&format!("namsdec/{étape}"));
+            app.show_theorie = true;
+            app.theorie_page = page;
         }),
         ("registres étendus", "vectors_window", |app| {
             app.show_vectors = true;

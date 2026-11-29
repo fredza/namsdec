@@ -2173,6 +2173,40 @@ def contenu(v, total_exos, avec_but, paliers, nb_fiches, nb_tests, nb_fonctions,
          "phrases courtes, un exemple avec de vrais nombres, et le piège à la fin quand "
          "il y en a un. Elle ne suppose pas qu'on sache déjà ce qu'elle explique."),
         ("p",
+         "<b>Et elle se lit en PAGES</b>, depuis le 28 novembre 2026. La fenêtre montre "
+         "ce qui tient sous les yeux — deux mille caractères environ, mesurés —, et "
+         "c'était donc le plafond de ce qu'une théorie pouvait dire. Demande de "
+         "Fred&nbsp;: «&nbsp;fais une théorie par étapes, il faut qu'elle soit plus "
+         "complète, exemple décomposition d'un registre 64 bits en 32 16 8 4&nbsp;». "
+         "C'est le bon exemple&nbsp;: les quatre tranches, les deux familles de noms, "
+         "la règle d'écriture et ce qui n'existe pas font quatre idées, et aucune ne "
+         "tient en deux phrases."),
+        ("p",
+         "Le texte se découpe donc en pages qu'on tourne&nbsp;: deux flèches et le "
+         "compte — «&nbsp;Page 3 sur 5&nbsp;» — en bas de la fiche, et les flèches du "
+         "clavier qui font la même chose. Chaque page tient d'un trait, et la théorie "
+         "entière n'a plus de limite. <b>Dix-huit étapes du palier Découverte</b> en "
+         "ont trois à cinq&nbsp;; «&nbsp;Seize registres, quatre largeurs&nbsp;» est "
+         "passée de 2&nbsp;015 à 5&nbsp;303 caractères. <b>Neuf du palier "
+         "Pratique</b> ont suivi — la mémoire et ses crochets, les quatre largeurs de "
+         "lecture, le boutisme, les données déclarées, les tableaux, le calcul "
+         "d'adresse, les décalages, la multiplication et la division —, et "
+         "<b>neuf du palier Structures</b> aussi — les chaînes, le préprocesseur, "
+         "les enregistrements, les aiguillages, la pile, l'appel, la convention, la "
+         "récursion et le cadre de pile — et <b>neuf du palier Maîtrise</b> pour "
+         "finir : la sortie, l'entrée, le tas, les flottants, le calcul vectoriel, "
+         "le débordement, les permissions, le canari et l'affichage décimal. Le "
+         "parcours porte 274&nbsp;pages de théorie par langue, réparties sur "
+         "45&nbsp;étapes."),
+        ("note",
+         "<b>La fiche ne saute pas d'une page à l'autre.</b> Une fenêtre prend la "
+         "taille de son contenu&nbsp;: les cinq pages de la fiche des largeurs la "
+         "faisaient passer de 396 à 426&nbsp;pixels, et les deux flèches, qui sont en "
+         "bas, montaient et descendaient sous le pointeur. La zone de lecture reçoit "
+         "donc la hauteur de la PLUS HAUTE page — mesurée en les dessinant toutes dans "
+         "le vide, et non écrite à la main. Tenu par "
+         "<font face='Courier'>la_fiche_de_theorie_garde_la_meme_hauteur_d_une_page_a_l_autre</font>."),
+        ("p",
          "<b>Et l'exemple avec de vrais nombres n'y était pas.</b> La promesse est "
          "ancienne — c'est l'une des trois raisons pour lesquelles la théorie a quitté "
          "la bande de l'exercice pour une fenêtre à elle. Le compte l'a démentie&nbsp;: "
@@ -2376,6 +2410,89 @@ def contenu(v, total_exos, avec_but, paliers, nb_fiches, nb_tests, nb_fonctions,
          "signe du dividende. <font face='Courier'>not</font> et "
          "<font face='Courier'>neg</font> enchaînés, qui ne ramènent pas au point de "
          "départ mais à une unité de moins."),
+        ("p",
+         "<b>LE PALIER PRATIQUE SUIT, le 29 novembre.</b> Même mesure, même "
+         "remède&nbsp;: quinze notions y étaient enseignées sans qu'aucune étape ne "
+         "les fasse jamais prévoir — <font face='Courier'>and</font>, "
+         "<font face='Courier'>div</font>, <font face='Courier'>mul</font>, "
+         "<font face='Courier'>movzx</font>, <font face='Courier'>jb</font>, "
+         "<font face='Courier'>jbe</font>, <font face='Courier'>je</font>, "
+         "<font face='Courier'>jne</font>, <font face='Courier'>rep</font>, "
+         "<font face='Courier'>cld</font>, <font face='Courier'>std</font>, "
+         "<font face='Courier'>bsf</font>, <font face='Courier'>bsr</font>, "
+         "<font face='Courier'>adc</font>, <font face='Courier'>sete</font>. Et les "
+         "quatre étapes de lecture qu'il avait étaient toutes rangées À LA FIN du "
+         "palier, loin de ce qu'elles éprouvent&nbsp;: «&nbsp;Multiplier sans "
+         "multiplier&nbsp;» venait vingt-neuf étapes après les décalages."),
+        ("p",
+         "Neuf étapes de prévision ont été ajoutées, les quatre anciennes déplacées "
+         "auprès de leur notion, et la cinquième — «&nbsp;Ce que l'appel système "
+         "rend&nbsp;» — est partie au palier Maîtrise, où le "
+         "<font face='Courier'>syscall</font> s'enseigne&nbsp;: elle faisait prévoir "
+         "ce que rien n'avait montré. Le contrôle "
+         "<font face='Courier'>chaque_notion_des_trois_premiers_paliers_a_son_etape_de_prevision</font> "
+         "couvre désormais les trois premiers paliers."),
+        ("p",
+         "<b>LE PALIER STRUCTURES, le même soir.</b> Trois notions sans prévision — "
+         "<font face='Courier'>cmovl</font>, <font face='Courier'>xadd</font>, "
+         "<font face='Courier'>repne</font> — et le défaut de rangement en pire&nbsp;: "
+         "les trois seules étapes de lecture du palier étaient ses trois DERNIÈRES, et "
+         "«&nbsp;Ce que la pile rend d'abord&nbsp;» venait trente-quatre étapes après "
+         "«&nbsp;La pile&nbsp;». Dix étapes de lecture ont été ajoutées, les trois "
+         "anciennes remontées auprès de leur notion, et le palier passe de 36 à "
+         "46&nbsp;étapes."),
+        ("p",
+         "Ce qu'elles font prévoir&nbsp;: le pas d'un tableau d'enregistrements — la "
+         "taille entière, et non celle d'un champ —&nbsp;; les indicateurs qu'un "
+         "<font face='Courier'>inc</font> anodin écrase entre un "
+         "<font face='Courier'>cmp</font> et un <font face='Courier'>cmovl</font>&nbsp;; "
+         "ce qui se calcule en remontant d'une récursion&nbsp;; les deux opérandes que "
+         "<font face='Courier'>xadd</font> écrit&nbsp;; le repère "
+         "<font face='Courier'>rbp</font> qui ne bouge pas quand "
+         "<font face='Courier'>rsp</font> bouge&nbsp;; ce que "
+         "<font face='Courier'>repne scasb</font> laisse dans RCX&nbsp;; la table d'un "
+         "appel indirect et son indice qui part de zéro&nbsp;; les huit octets que "
+         "<font face='Courier'>and rsp, -16</font> avale&nbsp;; le nombre de tours "
+         "d'une dichotomie, qui n'a pas de cas facile&nbsp;; et le maillon qu'une "
+         "liste chaînée ne visite jamais."),
+        ("p",
+         "<b>ET LE PALIER MAÎTRISE FERME LA RÈGLE.</b> Treize notions y restaient "
+         "sans prévision, dont huit flottantes&nbsp;: <font face='Courier'>lea</font> "
+         "— écrit pour la première fois au tas, après avoir été lu partout —, "
+         "<font face='Courier'>addsd</font>, <font face='Courier'>paddd</font>, "
+         "<font face='Courier'>rol</font>, <font face='Courier'>andpd</font>, "
+         "<font face='Courier'>andnpd</font>, <font face='Courier'>orpd</font>, "
+         "<font face='Courier'>movhlps</font>, <font face='Courier'>cvtsd2si</font>, "
+         "<font face='Courier'>cvttsd2si</font>, <font face='Courier'>neg</font>, "
+         "<font face='Courier'>int3</font> et <font face='Courier'>setg</font>. Dix "
+         "étapes de lecture les couvrent&nbsp;: une adresse ou ce qu'elle contient, "
+         "un dixième plus deux dixièmes, la retenue qui ne traverse pas d'une case "
+         "vectorielle à l'autre, quatre crans pour un chiffre hexadécimal, le N "
+         "d'<font face='Courier'>andnpd</font> qui porte sur le PREMIER opérande, la "
+         "moitié qui descend, moins trois et demi arrondi au pair, le nombre qu'on ne "
+         "peut pas nier, trois octets et trois signaux, et «&nbsp;plus grand, mais "
+         "pour qui&nbsp;?&nbsp;»."),
+        ("p",
+         "Le contrôle s'appelle désormais "
+         "<font face='Courier'>chaque_notion_du_parcours_a_son_etape_de_prevision</font> "
+         "et porte sur LES QUATRE PALIERS. Il n'y a plus de dette à écrire dans son "
+         "commentaire&nbsp;: une notion neuve ajoutée n'importe où doit maintenant "
+         "venir avec sa lecture."),
+        ("note",
+         "<b>Deux trous demandaient trois instructions neuves d'un coup.</b> "
+         "«&nbsp;Copier des zones qui se chevauchent&nbsp;» réclamait "
+         "<font face='Courier'>std</font>, <font face='Courier'>rep</font> et "
+         "<font face='Courier'>cld</font> — et elle venait juste AVANT "
+         "«&nbsp;Remplir une zone d'un seul coup&nbsp;», qui introduit "
+         "<font face='Courier'>rep</font> toute seule&nbsp;: les deux ont été "
+         "échangées. «&nbsp;Choisir entre deux flottants&nbsp;» réclamait "
+         "<font face='Courier'>andpd</font>, <font face='Courier'>andnpd</font> et "
+         "<font face='Courier'>orpd</font>&nbsp;; «&nbsp;La valeur absolue, en un "
+         "masque&nbsp;» a été écrite devant elle pour poser "
+         "<font face='Courier'>andpd</font> seule, sur l'idiome qu'un compilateur "
+         "produit pour <font face='Courier'>fabs</font>. "
+         "<font face='Courier'>aucun_trou_ne_demande_trois_instructions_neuves_a_la_fois</font> "
+         "le retient pour tout le parcours."),
         ("p",
          "<b>Et la multiplication est arrivée au premier palier.</b> Elle était au "
          "second, après la division signée du premier&nbsp;: on divisait des négatifs "

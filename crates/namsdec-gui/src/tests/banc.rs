@@ -6690,26 +6690,44 @@ fn aucune_theorie_ne_demande_de_defiler_sur_un_ecran_de_travail() {
     // format où la règle a mordu.
     let écran = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280.0, 800.0));
     let pack = builtin_pack();
-    let avec_théorie: Vec<String> = pack
+    // CHAQUE PAGE DE CHAQUE THÉORIE. Une théorie se lit en pages, et
+    // c'est la PAGE que la fenêtre montre : une quatrième page trop
+    // longue défile exactement comme un texte trop long le faisait,
+    // avec cette différence qu'on ne la voit qu'en tournant trois
+    // fois. Le relevé est donc par page, dans les deux langues —
+    // l'anglais d'une page est souvent plus long que le français.
+    let avec_théorie: Vec<(String, usize, &'static str)> = pack
         .exercises
         .iter()
-        .filter(|exercice| exercice.theorie.is_some())
-        .map(|exercice| exercice.id.clone())
+        .filter_map(|exercice| exercice.theorie.as_ref().map(|t| (exercice, t)))
+        .flat_map(|(exercice, théorie)| {
+            ["fr", "en"].into_iter().flat_map(move |langue| {
+                (0..théorie.combien(langue)).map(move |page| (exercice.id.clone(), page, langue))
+            })
+        })
         .collect();
     assert!(
-        avec_théorie.len() > 100,
-        "la série livrée porte plus de cent théories, pas {}",
+        avec_théorie.len() > 200,
+        "la série livrée porte plus de deux cents pages de théorie, pas {}",
         avec_théorie.len()
     );
     let mut défilent = Vec::new();
-    for id in &avec_théorie {
+    for (id, page, langue) in &avec_théorie {
         let ctx = egui::Context::default();
-        let mut app = NamsdecApp::default();
+        let mut app = NamsdecApp {
+            lang: if *langue == "fr" {
+                crate::i18n::Lang::Fr
+            } else {
+                crate::i18n::Lang::En
+            },
+            ..Default::default()
+        };
         app.apply_theme(&ctx);
         app.exercises = true;
         app.exercise_packs = vec![builtin_pack()];
         app.load_exercise_now(&format!("namsdec/{id}"));
         app.show_theorie = true;
+        app.theorie_page = *page;
         let entrée = egui::RawInput {
             screen_rect: Some(écran),
             ..Default::default()
@@ -6739,12 +6757,12 @@ fn aucune_theorie_ne_demande_de_defiler_sur_un_ecran_de_travail() {
                 _ => false,
             });
         if ascenseur {
-            défilent.push(id.clone());
+            défilent.push(format!("{id} ({langue}, page {})", page + 1));
         }
     }
     assert!(
         défilent.is_empty(),
-        "à {:.0}x{:.0}, {} théorie(s) sur {} demandent de défiler — \
+        "à {:.0}x{:.0}, {} page(s) de théorie sur {} demandent de défiler — \
          une explication qu'on lit à moitié :\n  {}",
         écran.width(),
         écran.height(),

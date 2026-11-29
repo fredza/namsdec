@@ -420,6 +420,59 @@ def _exercices(total_exos, avec_but, paliers, total_atelier, atelier_paliers):
          "checks the rule across the whole level. Multiplication moved there too, right "
          "after addition: signed division was being taught a level before the first "
          "multiplication."),
+        ("p",
+         "<b>The Practice level followed the next day.</b> Fifteen notions there had "
+         "no prediction step either, and the four reading steps it did have were all "
+         "stored at the END of the level, far from what they test. Nine were added, "
+         "the four moved beside their notion, and a fifth — what a system call "
+         "returns — went up to the Mastery level, where "
+         "<font face='Courier'>syscall</font> is actually taught. Nine theories of "
+         "the level now read in three pages: memory and its brackets, the four read "
+         "widths, byte order, declared data, arrays, address computation, shifts, "
+         "multiplication and division."),
+        ("p",
+         "<b>The Structures level, the same evening.</b> Three notions with no "
+         "prediction — <font face='Courier'>cmovl</font>, "
+         "<font face='Courier'>xadd</font>, <font face='Courier'>repne</font> — and the "
+         "storage flaw in a worse form: the level's only three reading steps were its "
+         "last three, and \"What the stack gives back first\" came thirty-four steps "
+         "after \"The stack\". Ten reading steps were added, the three old ones moved "
+         "beside their notion, and the level went from 36 to 46 steps. They make you "
+         "predict the stride of an array of records, the flags an innocent "
+         "<font face='Courier'>inc</font> clobbers between a "
+         "<font face='Courier'>cmp</font> and a <font face='Courier'>cmovl</font>, what "
+         "is computed on the way back up from a recursion, the two operands "
+         "<font face='Courier'>xadd</font> writes, the "
+         "<font face='Courier'>rbp</font> landmark that does not move, what "
+         "<font face='Courier'>repne scasb</font> leaves in RCX, the table of an "
+         "indirect call, the eight bytes <font face='Courier'>and rsp, -16</font> "
+         "swallows, the rounds of a bisection, and the link a linked list never "
+         "visits. Nine theories of the level read in three pages as well."),
+        ("p",
+         "<b>And the Mastery level closes the rule.</b> Thirteen notions were still "
+         "without a prediction there, eight of them floating-point: "
+         "<font face='Courier'>lea</font> — written for the first time at the heap, "
+         "after being read everywhere —, <font face='Courier'>addsd</font>, "
+         "<font face='Courier'>paddd</font>, <font face='Courier'>rol</font>, "
+         "<font face='Courier'>andpd</font>, <font face='Courier'>andnpd</font>, "
+         "<font face='Courier'>orpd</font>, <font face='Courier'>movhlps</font>, "
+         "<font face='Courier'>cvtsd2si</font>, <font face='Courier'>cvttsd2si</font>, "
+         "<font face='Courier'>neg</font>, <font face='Courier'>int3</font> and "
+         "<font face='Courier'>setg</font>. Ten reading steps cover them, and nine "
+         "theories of the level read in three pages. The test is now called "
+         "<font face='Courier'>chaque_notion_du_parcours_a_son_etape_de_prevision</font> "
+         "and covers all four levels: there is no debt left to write in its comment. "
+         "The course carries 274 pages of theory per language, over 45 steps."),
+
+        ("p",
+         "<b>A theory reads in pages.</b> The window shows what fits under the eye — "
+         "about two thousand characters, measured — and that was the ceiling on what a "
+         "theory could say. The text is now cut into pages you turn: two arrows and the "
+         "count at the bottom of the card, and the keyboard arrows doing the same. "
+         "Eighteen steps of the Discovery level have three to five pages; \"Sixteen "
+         "registers, four widths\" went from 2,015 to 5,303 characters. Nine steps of "
+         "the Practice level, nine of Structures and nine of Mastery have three. In "
+         "the file, a string makes one page and a list of strings makes several."),
 
         ("h2", "Adding your own pack"),
         ("p",
